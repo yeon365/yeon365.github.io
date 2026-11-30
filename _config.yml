@@ -10,8 +10,8 @@ lang: ko-KR
 timezone: Asia/Seoul
 
 # jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
-title: Trace & Verify
-tagline: AI Security & Forensics Log
+title: Security Archive
+tagline: AI Security · Reversing · Digital Forensics
 description: >-
   AI Security, Reverse Engineering, and Digital Forensics Research Archive.
 
@@ -23,7 +23,7 @@ github:
 
 social:
   name: Suyeon Park
-  email: 이메일주소@example.com
+  email: swyk3650@gmail.com
   links:
     - https://github.com/yeon365
     - https://velog.io/@swyk3650/posts
