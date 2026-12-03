@@ -4,12 +4,17 @@ layout: page
 
 {% include lang.html %}
 
+{% assign target_posts = site.categories[page.title] %}
+{% if target_posts == nil or target_posts.size == 0 %}
+  {% assign target_posts = page.posts %}
+{% endif %}
+
 <div id="page-category" class="tracer-category-page">
   <div class="tracer-cat-header">
     <h1 class="tracer-cat-title">
       <i class="fas fa-paw tracer-cat-paw"></i>
       {{ page.title }}
-      <span class="tracer-cat-badge">{{ page.posts | size }}</span>
+      <span class="tracer-cat-badge">{{ target_posts | size }}</span>
     </h1>
 
     {% assign cat_desc = site.data.category_descriptions[page.title] %}
@@ -22,7 +27,7 @@ layout: page
   </div>
 
   <ul class="content ps-0 tracer-cat-list">
-    {% for post in page.posts %}
+    {% for post in target_posts %}
       <li class="d-flex justify-content-between align-items-center px-md-3">
         <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
         <span class="dash flex-grow-1"></span>
