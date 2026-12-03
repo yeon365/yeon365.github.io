@@ -3,13 +3,12 @@
     position: fixed;
     bottom: 14px;
     left: 60px;
-    z-index: 9999;
+    z-index: 99999;
     cursor: pointer;
     user-select: none;
     filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
   }
 
-  /* 말풍선 */
   #black-cat-bubble {
     position: absolute;
     bottom: 84px;
@@ -34,7 +33,6 @@
     transform: translateX(-50%) translateY(-4px);
   }
 
-  /* 고양이 상호작용 컨트롤 바 */
   #cat-controls {
     position: absolute;
     bottom: 76px;
@@ -42,8 +40,8 @@
     transform: translateX(-50%);
     display: flex;
     gap: 5px;
-    background: rgba(15, 23, 42, 0.92);
-    border: 1px solid rgba(56, 189, 248, 0.5);
+    background: rgba(15, 23, 42, 0.94);
+    border: 1px solid rgba(56, 189, 248, 0.55);
     border-radius: 999px;
     padding: 4px 8px;
     opacity: 0;
@@ -78,12 +76,11 @@
     font-weight: 700;
   }
 
-  /* 바닥 아이템 (생선 / 레이저) */
   #cat-prop {
     position: fixed;
     bottom: 18px;
     font-size: 24px;
-    z-index: 9998;
+    z-index: 99998;
     pointer-events: none;
     display: none;
   }
@@ -149,13 +146,9 @@
 
 <script>
   (function () {
-    // 1. Jekyll이 빌드할 때 모든 포스트 제목·카테고리·태그를 자동으로 주입
-    const dynamicPostLines = [
+    const postTitles = [
       {% for post in site.posts %}
-        "최근 기록 '{{ post.title | escape }}' 확인 완료! 🔍",
-        {% if post.categories.size > 0 %}
-          "{{ post.categories | join: ' > ' | escape }} 분야 아티팩트 추적 중 🐾",
-        {% endif %}
+        {{ post.title | jsonify }},
       {% endfor %}
     ];
 
@@ -168,9 +161,9 @@
       "더블클릭하면 점프해요!"
     ];
 
-    const allMessages = baseMessages.concat(dynamicPostLines);
+    const dynamicMessages = postTitles.map(t => `기록 '${t}' 확인 완료! 🔍`);
+    const allMessages = baseMessages.concat(dynamicMessages);
 
-    // 2. 상단바 '카테고리' 메뉴에 하위 목록 호버 드롭다운 자동 연결
     const categoryTree = [
       {% assign target_cats = "개발|CTF/Wargame|Bug Bounty|블로그/기술문서|논문/컨퍼런스|공모전/자격증" | split: "|" %}
       {% for cat_name in target_cats %}
@@ -185,11 +178,14 @@
           {% endif %}
         {% endfor %}
         {
-          name: "{{ cat_name }}",
-          url: "{{ '/categories/' | append: cat_slug | append: '/' | relative_url }}",
+          name: {{ cat_name | jsonify }},
+          url: {{ '/categories/' | append: cat_slug | append: '/' | relative_url | jsonify }},
           subs: [
             {% for s in subs %}
-              { name: "{{ s | escape }}", url: "{{ '/categories/' | append: s | slugify | append: '/' | relative_url }}" },
+              {
+                name: {{ s | jsonify }},
+                url: {{ '/categories/' | append: s | slugify | append: '/' | relative_url | jsonify }}
+              },
             {% endfor %}
           ]
         },
@@ -197,19 +193,27 @@
     ];
 
     function attachCategoryDropdown() {
-      const navLinks = document.querySelectorAll("#sidebar ul.nav li.nav-item");
-      navLinks.forEach((li) => {
+      const navItems = document.querySelectorAll("#sidebar ul.nav li.nav-item");
+      navItems.forEach((li) => {
         const a = li.querySelector("a.nav-link");
-        if (a && a.getAttribute("href") && a.getAttribute("href").includes("/categories")) {
+        if (!a) return;
+        const href = decodeURIComponent(a.getAttribute("href") || "");
+        const text = (a.textContent || "").trim();
+
+        if (href.includes("/categories") || text.includes("카테고리") || text.toLowerCase().includes("categories")) {
           if (li.querySelector("#cat-hover-dropdown")) return;
+
           const dd = document.createElement("div");
           dd.id = "cat-hover-dropdown";
+
+          const box = document.createElement("div");
+          box.className = "dd-box";
 
           categoryTree.forEach((cat) => {
             const grp = document.createElement("div");
             grp.className = "dd-group";
             let subHtml = "";
-            if (cat.subs.length > 0) {
+            if (cat.subs && cat.subs.length > 0) {
               subHtml = `<div class="dd-subs">` +
                 cat.subs.map(s => `<a class="dd-sub-item" href="${s.url}">↳ ${s.name}</a>`).join("") +
                 `</div>`;
@@ -217,15 +221,15 @@
               subHtml = `<div class="dd-subs"><span class="dd-sub-item" style="opacity:0.5;">하위 카테고리 없음</span></div>`;
             }
             grp.innerHTML = `<a class="dd-main" href="${cat.url}">${cat.name}</a>${subHtml}`;
-            dd.appendChild(grp);
+            box.appendChild(grp);
           });
 
+          dd.appendChild(box);
           li.appendChild(dd);
         }
       });
     }
 
-    // 3. 고양이 위젯 생성 및 인터랙션
     function initBlackCat() {
       attachCategoryDropdown();
       if (document.getElementById("black-cat-pet")) return;
@@ -239,9 +243,9 @@
       wrapper.className = "walking";
       wrapper.innerHTML = `
         <div id="cat-controls">
-          <button class="cat-btn" id="btn-feed">🐟 밥주기</button>
-          <button class="cat-btn" id="btn-play">🧶 놀아주기</button>
-          <button class="cat-btn" id="btn-jump">⬆️ 점프</button>
+          <button class="cat-btn" id="btn-feed" type="button">🐟 밥주기</button>
+          <button class="cat-btn" id="btn-play" type="button">🧶 놀아주기</button>
+          <button class="cat-btn" id="btn-jump" type="button">⬆️ 점프</button>
         </div>
         <div id="black-cat-bubble">meow... 🔍</div>
         <svg id="cat-svg" viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
@@ -275,7 +279,7 @@
 
       let posX = 80;
       let direction = 1;
-      let mode = "walk"; // walk | pause | feed | play
+      let mode = "walk";
       let targetX = null;
 
       function say(text, duration = 2600) {
@@ -294,7 +298,6 @@
         setTimeout(() => wrapper.classList.remove("jumping"), 620);
       }
 
-      // 🐟 밥주기
       document.getElementById("btn-feed").addEventListener("click", (e) => {
         e.stopPropagation();
         mode = "feed";
@@ -306,7 +309,6 @@
         say("생선이다! 🐟💨", 2000);
       });
 
-      // 🧶 놀아주기 (털실 공/레이저 추격)
       document.getElementById("btn-play").addEventListener("click", (e) => {
         e.stopPropagation();
         mode = "play";
@@ -332,22 +334,18 @@
         }, 1200);
       });
 
-      // ⬆️ 점프
       document.getElementById("btn-jump").addEventListener("click", (e) => {
         e.stopPropagation();
         triggerJump();
       });
 
-      // 고양이 본체 클릭 -> 랜덤 대사 (새 문서 제목 포함)
       svg.addEventListener("click", () => {
         const msg = allMessages[Math.floor(Math.random() * allMessages.length)];
         say(msg, 2800);
       });
 
-      // 더블클릭 -> 점프
       svg.addEventListener("dblclick", triggerJump);
 
-      // 메인 이동 루프
       setInterval(() => {
         if (mode === "pause") return;
 
@@ -369,7 +367,7 @@
             }
           } else {
             direction = diff > 0 ? 1 : -1;
-            posX += direction * 2.6; // 먹이/장난감 쫓을 땐 빠르게 달림
+            posX += direction * 2.6;
           }
         } else {
           posX += 1.3 * direction;
@@ -386,7 +384,6 @@
         svg.style.transform = direction === 1 ? "scaleX(1)" : "scaleX(-1)";
       }, 20);
 
-      // 가끔 스스로 점프하거나 쉬기
       setInterval(() => {
         if (mode !== "walk") return;
         const r = Math.random();
