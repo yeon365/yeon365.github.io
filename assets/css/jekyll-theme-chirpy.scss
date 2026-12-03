@@ -500,3 +500,82 @@ body::after {
   z-index: 99980;
   pointer-events: none;
 }
+
+/* =========================================================
+   카테고리 페이지 헤더 & 소개 노트 박스
+   ========================================================= */
+.tracer-cat-header {
+  margin-bottom: 2rem;
+}
+
+.tracer-cat-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.85rem;
+  margin-bottom: 1rem;
+}
+
+.tracer-cat-paw {
+  color: #0047ab;
+  font-size: 1.45rem;
+}
+
+html[data-mode='dark'] .tracer-cat-paw {
+  color: #38bdf8;
+}
+
+.tracer-cat-badge {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(0, 71, 171, 0.12);
+  color: #0047ab;
+}
+
+html[data-mode='dark'] .tracer-cat-badge {
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+}
+
+.tracer-cat-desc-box {
+  position: relative;
+  padding: 1.1rem 1.35rem;
+  border-radius: 14px;
+  border: 2px solid #0f172a;
+  background: #ffffff;
+  box-shadow: 5px 5px 0px #0047ab;
+}
+
+html[data-mode='dark'] .tracer-cat-desc-box {
+  border-color: #38bdf8;
+  background: #111827;
+  box-shadow: 5px 5px 0px #1d4ed8;
+}
+
+.tracer-cat-desc-box .desc-tag {
+  display: inline-block;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0047ab;
+  margin-bottom: 0.35rem;
+}
+
+html[data-mode='dark'] .tracer-cat-desc-box .desc-tag {
+  color: #38bdf8;
+}
+
+.tracer-cat-desc-box p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: #1e293b;
+}
+
+html[data-mode='dark'] .tracer-cat-desc-box p {
+  color: #e2e8f0;
+}
