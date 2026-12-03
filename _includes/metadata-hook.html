@@ -7,7 +7,7 @@
     z-index: 99990;
     cursor: pointer;
     user-select: none;
-    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
   }
 
   #black-cat-bubble {
@@ -16,7 +16,7 @@
     left: 50%;
     transform: translateX(-50%);
     background: #0f172a;
-    color: #e2e8f0;
+    color: #f1f5f9;
     border: 1.5px solid #38bdf8;
     border-radius: 14px;
     padding: 6px 12px;
@@ -26,7 +26,7 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s ease, transform 0.25s ease;
-    box-shadow: 0 4px 14px rgba(0, 71, 171, 0.35);
+    box-shadow: 0 4px 14px rgba(0, 71, 171, 0.4);
   }
 
   #black-cat-pet.show-bubble #black-cat-bubble {
@@ -37,7 +37,7 @@
   /* 왼쪽 아래 미니 고양이 토글 리모컨 */
   #cat-dock-wrapper {
     position: fixed;
-    bottom: 16px;
+    bottom: 20px;
     left: 18px;
     z-index: 99995;
     display: flex;
@@ -51,11 +51,11 @@
     gap: 6px;
     margin-bottom: 10px;
     padding: 8px;
-    background: rgba(15, 23, 42, 0.92);
-    border: 1.5px solid rgba(56, 189, 248, 0.5);
+    background: rgba(15, 23, 42, 0.95);
+    border: 1.5px solid rgba(56, 189, 248, 0.6);
     backdrop-filter: blur(10px);
     border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     opacity: 0;
     transform: translateY(10px) scale(0.95);
     pointer-events: none;
@@ -96,7 +96,7 @@
 
   .cat-btn {
     background: #1e3a8a;
-    color: #e2e8f0;
+    color: #f1f5f9;
     border: none;
     border-radius: 10px;
     padding: 6px 12px;
@@ -114,7 +114,6 @@
     transform: translateX(2px);
   }
 
-  /* 바닥 아이템 (생선 / 실시간 도망치는 생쥐) */
   #cat-prop {
     position: fixed;
     bottom: 16px;
@@ -184,7 +183,6 @@
   }
 </style>
 
-<!-- Jekyll 데이터를 JS 문법 충돌 없이 안전하게 전달하는 데이터 블록 -->
 <script id="tracer-site-data" type="application/json">
 {
   "title": {{ site.title | jsonify }},
@@ -237,7 +235,6 @@
         const el = document.getElementById("tracer-site-data");
         return el ? JSON.parse(el.textContent) : null;
       } catch (e) {
-        console.error("Tracer data parse error:", e);
         return null;
       }
     }
@@ -249,7 +246,7 @@
       const ddHtml = cats.map(cat => {
         const subHtml = (cat.subs && cat.subs.length > 0)
           ? `<div class="tn-dd-subs">` + cat.subs.map(s => `<a class="tn-dd-sub" href="${s.url}">↳ ${s.name}</a>`).join("") + `</div>`
-          : `<div class="tn-dd-subs"><span class="tn-dd-sub" style="opacity:0.45;">하위 카테고리 없음</span></div>`;
+          : `<div class="tn-dd-subs"><span class="tn-dd-sub" style="opacity:0.55;">하위 카테고리 없음</span></div>`;
         return `<div class="tn-dd-group"><a class="tn-dd-main" href="${cat.url}">${cat.name}</a>${subHtml}</div>`;
       }).join("");
 
@@ -262,14 +259,14 @@
         </a>
 
         <ul class="tn-menu">
-          <li class="tn-item"><a class="tn-link" href="${data ? data.homeUrl : '/'}"><i class="fas fa-home"></i> 홈</a></li>
+          <li class="tn-item"><a class="tn-link" href="${data ? data.homeUrl : '/'}"><i class="fas fa-paw tn-paw"></i> 홈</a></li>
           <li class="tn-item">
-            <a class="tn-link" href="${data ? data.categoriesUrl : '/categories/'}"><i class="fas fa-stream"></i> 카테고리 <i class="fas fa-caret-down" style="font-size:0.75rem;opacity:0.7;"></i></a>
+            <a class="tn-link" href="${data ? data.categoriesUrl : '/categories/'}"><i class="fas fa-paw tn-paw"></i> 카테고리 <i class="fas fa-caret-down" style="font-size:0.75rem;opacity:0.75;"></i></a>
             <div class="tn-dropdown"><div class="tn-dd-box">${ddHtml}</div></div>
           </li>
-          <li class="tn-item"><a class="tn-link" href="${data ? data.tagsUrl : '/tags/'}"><i class="fas fa-tags"></i> 태그</a></li>
-          <li class="tn-item"><a class="tn-link" href="${data ? data.archivesUrl : '/archives/'}"><i class="fas fa-archive"></i> 아카이브</a></li>
-          <li class="tn-item"><a class="tn-link" href="${data ? data.aboutUrl : '/about/'}"><i class="fas fa-info-circle"></i> 정보</a></li>
+          <li class="tn-item"><a class="tn-link" href="${data ? data.tagsUrl : '/tags/'}"><i class="fas fa-paw tn-paw"></i> 태그</a></li>
+          <li class="tn-item"><a class="tn-link" href="${data ? data.archivesUrl : '/archives/'}"><i class="fas fa-paw tn-paw"></i> 아카이브</a></li>
+          <li class="tn-item"><a class="tn-link" href="${data ? data.aboutUrl : '/about/'}"><i class="fas fa-paw tn-paw"></i> 정보</a></li>
         </ul>
 
         <div class="tn-actions">
