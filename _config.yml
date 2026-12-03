@@ -29,7 +29,8 @@ social:
     - https://velog.io/@swyk3650/posts
 
 # The color scheme of the site: [light | dark]
-theme_mode: dark
+# If not set, the theme will follow the system preference and show the toggle button.
+theme_mode:
 
 # The CDN endpoint for media resources.
 cdn:
