@@ -1,9 +1,9 @@
 <style>
-  /* 검은 고양이 본체 */
+  /* 돌아다니는 검은 고양이 본체 */
   #black-cat-pet {
     position: fixed;
     bottom: 14px;
-    left: 60px;
+    left: 110px;
     z-index: 99990;
     cursor: pointer;
     user-select: none;
@@ -34,54 +34,95 @@
     transform: translateX(-50%) translateY(-4px);
   }
 
-  /* 우측 하단 고정 미니 캣 리모컨 독 (언제든 편하게 클릭 가능) */
-  #cat-dock {
+  /* 왼쪽 아래 미니 고양이 토글 리모컨 */
+  #cat-dock-wrapper {
     position: fixed;
-    bottom: 18px;
-    right: 22px;
+    bottom: 16px;
+    left: 18px;
     z-index: 99995;
     display: flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(15, 23, 42, 0.88);
-    border: 1px solid rgba(56, 189, 248, 0.45);
-    backdrop-filter: blur(8px);
-    border-radius: 999px;
-    padding: 6px 12px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .cat-dock-label {
-    font-size: 12px;
-    margin-right: 2px;
+  #cat-dock-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+    padding: 8px;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1.5px solid rgba(56, 189, 248, 0.5);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+
+  #cat-dock-wrapper.open #cat-dock-panel {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  #cat-dock-toggle {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #1e3a8a, #090d16);
+    border: 2px solid #38bdf8;
+    box-shadow: 0 4px 14px rgba(0, 71, 171, 0.45);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  #cat-dock-toggle:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.7);
+  }
+
+  #cat-dock-toggle img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
   }
 
   .cat-btn {
     background: #1e3a8a;
     color: #e2e8f0;
     border: none;
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 11.5px;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
+    text-align: left;
     transition: background 0.2s, transform 0.15s;
   }
 
   .cat-btn:hover {
     background: #38bdf8;
     color: #090d16;
-    transform: translateY(-1px);
+    transform: translateX(2px);
   }
 
+  /* 바닥 아이템 (생선 / 실시간 도망치는 생쥐) */
   #cat-prop {
     position: fixed;
-    bottom: 18px;
+    bottom: 16px;
     font-size: 26px;
     z-index: 99989;
     pointer-events: none;
     display: none;
+    transition: transform 0.12s ease;
   }
 
   @keyframes cat-walk-bob {
@@ -91,7 +132,7 @@
 
   @keyframes cat-jump-anim {
     0% { transform: translateY(0px); }
-    45% { transform: translateY(-72px); }
+    45% { transform: translateY(-74px); }
     100% { transform: translateY(0px); }
   }
 
@@ -246,15 +287,25 @@
       prop.id = "cat-prop";
       document.body.appendChild(prop);
 
-      const dock = document.createElement("div");
-      dock.id = "cat-dock";
-      dock.innerHTML = `
-        <span class="cat-dock-label">🐈‍⬛</span>
-        <button class="cat-btn" id="btn-feed" type="button">🐟 밥주기</button>
-        <button class="cat-btn" id="btn-play" type="button">🧶 놀아주기</button>
-        <button class="cat-btn" id="btn-jump" type="button">⬆️ 점프</button>
+      // 왼쪽 아래 미니 고양이 토글 버튼 + 위로 열리는 리모컨 패널
+      const dockWrapper = document.createElement("div");
+      dockWrapper.id = "cat-dock-wrapper";
+      dockWrapper.innerHTML = `
+        <div id="cat-dock-panel">
+          <button class="cat-btn" id="btn-feed" type="button">🐟 밥주기</button>
+          <button class="cat-btn" id="btn-play" type="button">🐭 놀아주기</button>
+          <button class="cat-btn" id="btn-jump" type="button">⬆️ 점프</button>
+        </div>
+        <button id="cat-dock-toggle" type="button" title="고양이 리모컨 열기/닫기">
+          <img src="{{ '/assets/img/avatar.svg' | relative_url }}" alt="cat remote">
+        </button>
       `;
-      document.body.appendChild(dock);
+      document.body.appendChild(dockWrapper);
+
+      document.getElementById("cat-dock-toggle").addEventListener("click", (e) => {
+        e.stopPropagation();
+        dockWrapper.classList.toggle("open");
+      });
 
       const wrapper = document.createElement("div");
       wrapper.id = "black-cat-pet";
@@ -290,10 +341,15 @@
       const svg = document.getElementById("cat-svg");
       const bubble = document.getElementById("black-cat-bubble");
 
-      let posX = 80;
+      let posX = 110;
       let direction = 1;
-      let mode = "walk";
-      let targetX = null;
+      let mode = "walk"; // walk | pause | feed | chase
+      let fishX = null;
+
+      // 실시간 생쥐 AI 상태
+      let mouseX = 300;
+      let mouseDir = 1;
+      let chaseTimer = null;
 
       function say(text, duration = 2600) {
         bubble.textContent = text;
@@ -311,74 +367,110 @@
         setTimeout(() => wrapper.classList.remove("jumping"), 620);
       }
 
+      // 🐟 밥주기
       document.getElementById("btn-feed").addEventListener("click", () => {
+        clearTimeout(chaseTimer);
         mode = "feed";
         wrapper.classList.add("walking");
-        const safeMax = Math.max(200, window.innerWidth - 360);
-        targetX = 60 + Math.random() * (safeMax - 60);
+        const minX = 85;
+        const maxX = Math.max(250, window.innerWidth - 120);
+        fishX = minX + Math.random() * (maxX - minX);
         prop.textContent = "🐟";
-        prop.style.left = targetX + "px";
+        prop.style.transform = "scaleX(1)";
+        prop.style.left = fishX + "px";
         prop.style.display = "block";
         say("생선이다! 🐟💨", 2000);
       });
 
+      // 🐭 놀아주기 (실시간으로 고양이를 피해 도망치는 생쥐 추격전)
       document.getElementById("btn-play").addEventListener("click", () => {
-        mode = "play";
+        clearTimeout(chaseTimer);
+        mode = "chase";
         wrapper.classList.add("walking");
-        prop.textContent = "🧶";
-        prop.style.display = "block";
-        say("잡았다 놓쳤다! 🧶⚡", 3000);
 
-        let hops = 0;
-        const safeMax = Math.max(200, window.innerWidth - 360);
-        const playTimer = setInterval(() => {
-          targetX = 50 + Math.random() * (safeMax - 50);
-          prop.style.left = targetX + "px";
-          hops++;
-          if (hops >= 4) {
-            clearInterval(playTimer);
-            setTimeout(() => {
-              prop.style.display = "none";
-              mode = "walk";
-              triggerJump();
-              say("신난다! 💙", 2000);
-            }, 1500);
+        const minX = 85;
+        const maxX = Math.max(260, window.innerWidth - 110);
+        // 고양이와 반대편에서 생쥐 등장
+        mouseX = posX < (minX + maxX) / 2 ? maxX - 40 : minX + 40;
+        mouseDir = mouseX > posX ? 1 : -1;
+
+        prop.textContent = "🐭";
+        prop.style.left = mouseX + "px";
+        prop.style.display = "block";
+        say("생쥐다! 잡아라! 🐭⚡", 2800);
+
+        // 10초 동안 신나게 추격전 후 종료
+        chaseTimer = setTimeout(() => {
+          if (mode === "chase") {
+            prop.style.display = "none";
+            mode = "walk";
+            triggerJump();
+            say("놓쳤지만 재밌었다옹! 💙", 2400);
           }
-        }, 1200);
+        }, 10000);
       });
 
+      // ⬆️ 점프
       document.getElementById("btn-jump").addEventListener("click", triggerJump);
 
+      // 고양이 클릭 시 대사 + 점프
       svg.addEventListener("click", () => {
         const msg = allMessages[Math.floor(Math.random() * allMessages.length)];
         say(msg, 2800);
         triggerJump();
       });
 
+      // 메인 애니메이션 & 실시간 AI 루프
       setInterval(() => {
         if (mode === "pause") return;
 
-        const minX = 24;
-        const maxX = Math.max(240, window.innerWidth - 340);
+        const minX = 80; // 왼쪽 리모컨 버튼과 겹치지 않도록 여유 확보
+        const maxX = Math.max(260, window.innerWidth - 105);
 
-        if ((mode === "feed" || mode === "play") && targetX !== null) {
-          const diff = targetX - posX;
+        if (mode === "feed" && fishX !== null) {
+          const diff = fishX - posX;
           if (Math.abs(diff) < 12) {
-            if (mode === "feed") {
-              mode = "pause";
-              wrapper.classList.remove("walking");
-              prop.style.display = "none";
-              say("냠냠... 배불러요! ♥", 2500);
-              setTimeout(() => {
-                mode = "walk";
-                wrapper.classList.add("walking");
-              }, 2500);
-            }
+            mode = "pause";
+            wrapper.classList.remove("walking");
+            prop.style.display = "none";
+            say("냠냠... 배불러요! ♥", 2500);
+            setTimeout(() => {
+              mode = "walk";
+              wrapper.classList.add("walking");
+            }, 2500);
           } else {
             direction = diff > 0 ? 1 : -1;
             posX += direction * 2.8;
           }
+        } else if (mode === "chase") {
+          // 1. 생쥐 AI: 고양이가 가까워지면 반대 방향으로 급회전해서 도망침
+          const dist = mouseX - posX;
+          if (Math.abs(dist) < 170) {
+            mouseDir = dist >= 0 ? 1 : -1;
+          }
+          // 벽에 닿으면 반대로 튕겨서 회피
+          if (mouseX >= maxX - 10) mouseDir = -1;
+          if (mouseX <= minX + 10) mouseDir = 1;
+
+          mouseX += mouseDir * 3.1; // 생쥐 이동 속도
+          mouseX = Math.max(minX, Math.min(maxX, mouseX));
+
+          prop.style.left = mouseX + "px";
+          // 🐭 이모지는 기본적으로 왼쪽을 보고 있으므로 오른쪽 이동 시 좌우 반전
+          prop.style.transform = mouseDir === 1 ? "scaleX(-1)" : "scaleX(1)";
+
+          // 2. 고양이 AI: 생쥐 위치를 실시간 추적하며 질주
+          const chaseDiff = mouseX - posX;
+          direction = chaseDiff >= 0 ? 1 : -1;
+          posX += direction * 2.85;
+
+          // 고양이가 생쥐를 거의 잡았을 때 생쥐가 점프하듯 훅 도망치며 긴장감 연출
+          if (Math.abs(chaseDiff) < 28) {
+            mouseX = posX > (minX + maxX) / 2 ? minX + 30 : maxX - 30;
+            triggerJump();
+          }
         } else {
+          // 평소 산책 모드
           posX += 1.3 * direction;
           if (posX >= maxX) {
             posX = maxX;
@@ -393,6 +485,7 @@
         svg.style.transform = direction === 1 ? "scaleX(1)" : "scaleX(-1)";
       }, 20);
 
+      // 평소 산책 중 가끔 점프하거나 쉬기
       setInterval(() => {
         if (mode !== "walk") return;
         const r = Math.random();
