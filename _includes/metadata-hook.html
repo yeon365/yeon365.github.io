@@ -374,9 +374,75 @@
       });
     }
 
+    function buildNotionToc() {
+      if (document.getElementById("tracer-notion-toc")) return;
+      const postContent = document.querySelector(".post-content");
+      if (!postContent) return;
+
+      const headings = Array.from(postContent.querySelectorAll("h1, h2, h3, h4"));
+      if (headings.length === 0) return;
+
+      const tocAside = document.createElement("aside");
+      tocAside.id = "tracer-notion-toc";
+      tocAside.setAttribute("aria-label", "문서 목차");
+
+      const listHtml = headings.map((h, idx) => {
+        if (!h.id) {
+          h.id = "section-" + idx;
+        }
+        const level = h.tagName.toLowerCase();
+        const text = h.textContent.trim();
+        return `<a class="tnt-link tnt-${level}" href="#${h.id}" data-target="${h.id}">${text}</a>`;
+      }).join("");
+
+      tocAside.innerHTML = `
+        <div class="tnt-header">🐾 ON THIS PAGE</div>
+        <nav class="tnt-nav">${listHtml}</nav>
+      `;
+
+      document.body.appendChild(tocAside);
+
+      const tocLinks = Array.from(tocAside.querySelectorAll(".tnt-link"));
+
+      // 클릭 시 상단바(66px)에 가리지 않도록 부드럽게 스크롤 이동
+      tocLinks.forEach(link => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const targetEl = document.getElementById(link.dataset.target);
+          if (targetEl) {
+            const topPos = targetEl.getBoundingClientRect().top + window.scrollY - 88;
+            window.scrollTo({ top: topPos, behavior: "smooth" });
+            history.replaceState(null, "", "#" + link.dataset.target);
+          }
+        });
+      });
+
+      // 현재 읽고 있는 위치의 소제목 자동 하이라이트 (Scroll Spy)
+      function updateActiveHeading() {
+        const scrollPos = window.scrollY + 115;
+        let activeId = headings[0].id;
+
+        for (let i = 0; i < headings.length; i++) {
+          if (headings[i].offsetTop <= scrollPos) {
+            activeId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+
+        tocLinks.forEach(link => {
+          link.classList.toggle("active", link.dataset.target === activeId);
+        });
+      }
+
+      window.addEventListener("scroll", updateActiveHeading, { passive: true });
+      updateActiveHeading();
+    }
+
     function initAll() {
       const data = getSiteData();
       buildTopNavbar(data);
+      buildNotionToc();
       if (document.getElementById("black-cat-pet")) return;
 
       const isPostPage = window.location.pathname.includes("/posts/") || !!document.querySelector(".post-content");
@@ -503,7 +569,7 @@
       // [모드 A] 문서 읽는 중일 때: 캣휠 회전 + 스크롤 가속
       if (isPostPage) {
         let wheelAngle = 0;
-        let wheelSpeed = 1.4; // 기본 천천히 달리기
+        let wheelSpeed = 1.4;
         let lastScrollY = window.scrollY;
 
         setTimeout(() => {
@@ -523,11 +589,8 @@
           if (wheelSpokes) {
             wheelSpokes.style.transform = `rotate(${-wheelAngle}deg)`;
           }
-          // 속도에 맞춰 고양이 다리 움직임 속도도 빨라짐
           const legDuration = Math.max(0.11, 0.45 - wheelSpeed * 0.022).toFixed(2) + "s";
           wrapper.style.setProperty("--walk-speed", legDuration);
-
-          // 스크롤 멈추면 서서히 기본 속도로 감속
           wheelSpeed = Math.max(1.4, wheelSpeed * 0.94);
         }, 20);
 
