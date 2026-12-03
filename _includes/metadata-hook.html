@@ -11,6 +11,15 @@
 </script>
 
 <style>
+  /* Chirpy 기본 최상단(↑) 버튼 위치 이동 (우측 캣타워와 겹침 방지) */
+  #back-to-top {
+    right: auto !important;
+    left: 20px !important;
+    bottom: 78px !important;
+    z-index: 99990 !important;
+  }
+
+  /* 돌아다니는 검은 고양이 본체 */
   #black-cat-pet {
     position: fixed;
     bottom: 14px;
@@ -21,27 +30,28 @@
     filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
   }
 
+  /* 문서 읽을 때: 오른쪽 아래 캣타워 + 캣휠 세트 고정 */
   #black-cat-pet.wheel-mode {
     left: auto !important;
-    right: 26px !important;
-    bottom: 20px !important;
+    right: 22px !important;
+    bottom: 16px !important;
+    width: 158px;
+    height: 154px;
   }
 
   #black-cat-bubble {
     position: absolute;
-    bottom: 86px;
+    bottom: 84px;
     left: 50%;
     transform: translateX(-50%);
     background: #0f172a;
     color: #f1f5f9;
     border: 1.5px solid #38bdf8;
     border-radius: 14px;
-    padding: 7px 13px;
-    font-size: 12.5px;
-    line-height: 1.45;
-    max-width: 260px;
-    white-space: normal;
-    text-align: center;
+    padding: 6px 12px;
+    font-size: 12px;
+    line-height: 1.35;
+    white-space: nowrap;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s ease, transform 0.25s ease;
@@ -50,12 +60,9 @@
 
   #black-cat-pet.wheel-mode #black-cat-bubble {
     left: auto;
-    right: 0;
-    bottom: 112px;
+    right: 6px;
+    bottom: 162px;
     transform: translateX(0);
-    width: max-content;
-    max-width: 270px;
-    text-align: left;
   }
 
   #black-cat-pet.show-bubble #black-cat-bubble {
@@ -67,15 +74,79 @@
     transform: translateY(-4px);
   }
 
-  #cat-wheel-frame {
+  /* 캣타워 + 캣휠 통합 그래픽 (문서 페이지에서만 표시) */
+  #cat-playground {
     display: none;
     position: relative;
-    width: 104px;
-    height: 104px;
+    width: 100%;
+    height: 100%;
   }
 
-  #black-cat-pet.wheel-mode #cat-wheel-frame {
+  #black-cat-pet.wheel-mode #cat-playground {
     display: block;
+  }
+
+  /* 캣타워 기둥 및 발판 */
+  #cat-tower-base {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 154px;
+    height: 10px;
+    background: #1e293b;
+    border: 1.5px solid #38bdf8;
+    border-radius: 6px;
+  }
+
+  #cat-tower-pillar {
+    position: absolute;
+    bottom: 10px;
+    right: 18px;
+    width: 14px;
+    height: 118px;
+    background: repeating-linear-gradient(
+      0deg,
+      #b45309 0px,
+      #b45309 4px,
+      #d97706 4px,
+      #d97706 8px
+    );
+    border: 1.5px solid #0f172a;
+    border-radius: 4px;
+  }
+
+  /* 캣타워 꼭대기 해먹/침대 */
+  #cat-tower-top {
+    position: absolute;
+    bottom: 126px;
+    right: 2px;
+    width: 56px;
+    height: 14px;
+    background: #0047ab;
+    border: 1.5px solid #38bdf8;
+    border-radius: 8px 8px 14px 14px;
+    box-shadow: 0 3px 8px rgba(0, 71, 171, 0.45);
+  }
+
+  /* 캣타워 중간 발판 */
+  #cat-tower-step {
+    position: absolute;
+    bottom: 72px;
+    right: 26px;
+    width: 34px;
+    height: 8px;
+    background: #1e3a8a;
+    border: 1px solid #38bdf8;
+    border-radius: 5px;
+  }
+
+  /* 캣휠 그래픽 */
+  #cat-wheel-frame {
+    position: absolute;
+    bottom: 8px;
+    left: 2px;
+    width: 96px;
+    height: 96px;
   }
 
   #cat-wheel-ring {
@@ -84,14 +155,13 @@
     border-radius: 50%;
     border: 5px solid #0047ab;
     background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 55%, rgba(0, 71, 171, 0.22) 100%);
-    box-shadow: 0 0 0 2px #0f172a, inset 0 0 12px rgba(56, 189, 248, 0.35);
+    box-shadow: 0 0 0 2px #0f172a, inset 0 0 10px rgba(56, 189, 248, 0.35);
     position: relative;
     box-sizing: border-box;
   }
 
   html[data-mode='dark'] #cat-wheel-ring {
     border-color: #38bdf8;
-    box-shadow: 0 0 16px rgba(56, 189, 248, 0.45), inset 0 0 12px rgba(56, 189, 248, 0.25);
   }
 
   #cat-wheel-spokes {
@@ -101,27 +171,25 @@
     background: repeating-conic-gradient(from 0deg, transparent 0deg 26deg, rgba(56, 189, 248, 0.45) 26deg 30deg);
   }
 
-  #cat-wheel-stand {
-    position: absolute;
-    bottom: -4px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 72px;
-    height: 10px;
-    background: #0f172a;
-    border: 1.5px solid #38bdf8;
-    border-radius: 6px;
-  }
-
+  /* 고양이 위치: 캣휠 안 vs 캣타워 꼭대기 휴식 */
   #black-cat-pet.wheel-mode #cat-svg {
     position: absolute;
-    bottom: 12px;
-    left: 20px;
-    width: 64px;
-    height: 54px;
+    bottom: 16px;
+    left: 18px;
+    width: 60px;
+    height: 50px;
     transform: scaleX(1) !important;
+    transition: bottom 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.45s ease;
   }
 
+  #black-cat-pet.wheel-mode.on-tower #cat-svg {
+    bottom: 136px;
+    left: 96px;
+    width: 54px;
+    height: 46px;
+  }
+
+  /* 왼쪽 아래 미니 고양이 토글 리모컨 */
   #cat-dock-wrapper {
     position: fixed;
     bottom: 20px;
@@ -280,15 +348,6 @@
   "archivesUrl": {{ '/archives/' | relative_url | jsonify }},
   "aboutUrl": {{ '/about/' | relative_url | jsonify }},
   "githubUrl": {{ 'https://github.com/' | append: site.github.username | jsonify }},
-  "posts": [
-    {% for post in site.posts %}
-      {
-        "title": {{ post.title | jsonify }},
-        "category": {{ post.categories[0] | default: "기록" | jsonify }},
-        "summary": {{ post.content | strip_html | normalize_whitespace | truncate: 75 | jsonify }}
-      }{% unless forloop.last %},{% endunless %}
-    {% endfor %}
-  ],
   "categories": [
     {% assign target_cats = "개발|CTF/Wargame|Bug Bounty|블로그/기술문서|논문/컨퍼런스|공모전/자격증" | split: "|" %}
     {% for cat_name in target_cats %}
@@ -311,7 +370,6 @@
         const el = document.getElementById("tracer-site-data");
         return el ? JSON.parse(el.textContent) : null;
       } catch (e) {
-        console.warn("Site data parse fallback:", e);
         return null;
       }
     }
@@ -375,10 +433,10 @@
 
     function buildNotionToc() {
       if (document.getElementById("tracer-notion-toc")) return;
-      const postContent = document.querySelector(".post-content");
-      if (!postContent) return;
+      const contentRoot = document.querySelector(".post-content") || document.querySelector("article .content") || document.querySelector("article");
+      if (!contentRoot) return;
 
-      const headings = Array.from(postContent.querySelectorAll("h1, h2, h3, h4"));
+      const headings = Array.from(contentRoot.querySelectorAll("h1, h2, h3, h4")).filter(h => !h.closest("header"));
       if (headings.length === 0) return;
 
       const tocAside = document.createElement("aside");
@@ -416,11 +474,12 @@
       });
 
       function updateActiveHeading() {
-        const scrollPos = window.scrollY + 115;
+        const scrollPos = window.scrollY + 120;
         let activeId = headings[0].id;
 
         for (let i = 0; i < headings.length; i++) {
-          if (headings[i].offsetTop <= scrollPos) {
+          const top = headings[i].getBoundingClientRect().top + window.scrollY;
+          if (top <= scrollPos) {
             activeId = headings[i].id;
           } else {
             break;
@@ -443,38 +502,22 @@
       if (document.getElementById("black-cat-pet")) return;
 
       const isPostPage = window.location.pathname.includes("/posts/") || !!document.querySelector(".post-content");
-      const postItems = (data && data.posts) ? data.posts : [];
 
-      const currentArticleMsgs = [];
-      if (isPostPage) {
-        const headings = Array.from(document.querySelectorAll(".post-content h2, .post-content h3"))
-          .map(h => h.textContent.trim())
-          .filter(Boolean);
-        headings.forEach(h => {
-          currentArticleMsgs.push(`이 글의 「${h}」 파트 핵심이에요! 🐾`);
-        });
-
-        const paragraphs = Array.from(document.querySelectorAll(".post-content p"))
-          .map(p => p.textContent.trim())
-          .filter(t => t.length > 25);
-        if (paragraphs.length > 0) {
-          const snippet = paragraphs[0].slice(0, 58) + "...";
-          currentArticleMsgs.push(`요약: "${snippet}" 🔍`);
-        }
-      }
-
-      const archiveMsgs = postItems.map(p => `「${p.title}」 — ${p.summary}`);
-      const baseMessages = [
-        "meow... 🔍",
-        "0x00... purr",
-        "trace & verify!",
-        "야옹 🐈‍⬛",
-        "보안 로그 감시 중..."
-      ];
-
-      const allMessages = isPostPage
-        ? currentArticleMsgs.concat(archiveMsgs, ["스크롤하면 캣휠이 더 빨라진다옹! 🎡"])
-        : baseMessages.concat(archiveMsgs);
+      const shortMessages = isPostPage
+        ? [
+            "meow... 🔍",
+            "캣휠 굴리는 중! 🎡",
+            "캣타워 해먹 푹신하다옹 💤",
+            "trace & verify! 🐾",
+            "야옹 🐈‍⬛"
+          ]
+        : [
+            "meow... 🔍",
+            "0x00... purr",
+            "trace & verify!",
+            "야옹 🐈‍⬛",
+            "보안 로그 감시 중..."
+          ];
 
       const prop = document.createElement("div");
       prop.id = "cat-prop";
@@ -485,7 +528,7 @@
       dockWrapper.innerHTML = `
         <div id="cat-dock-panel">
           <button class="cat-btn" id="btn-feed" type="button">🐟 밥주기</button>
-          <button class="cat-btn" id="btn-play" type="button">🐭 놀아주기</button>
+          <button class="cat-btn" id="btn-play" type="button">${isPostPage ? '🎡 캣휠 / 캣타워 전환' : '🐭 놀아주기'}</button>
           <button class="cat-btn" id="btn-jump" type="button">⬆️ 점프</button>
         </div>
         <button id="cat-dock-toggle" type="button" title="고양이 리모컨 열기/닫기">
@@ -504,11 +547,16 @@
       wrapper.className = isPostPage ? "walking wheel-mode" : "walking";
       wrapper.innerHTML = `
         <div id="black-cat-bubble">meow... 🔍</div>
-        <div id="cat-wheel-frame">
-          <div id="cat-wheel-ring">
-            <div id="cat-wheel-spokes"></div>
+        <div id="cat-playground">
+          <div id="cat-wheel-frame">
+            <div id="cat-wheel-ring">
+              <div id="cat-wheel-spokes"></div>
+            </div>
           </div>
-          <div id="cat-wheel-stand"></div>
+          <div id="cat-tower-top"></div>
+          <div id="cat-tower-step"></div>
+          <div id="cat-tower-pillar"></div>
+          <div id="cat-tower-base"></div>
         </div>
         <svg id="cat-svg" viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
           <g id="cat-body-group">
@@ -540,7 +588,7 @@
       const bubble = document.getElementById("black-cat-bubble");
       const wheelSpokes = document.getElementById("cat-wheel-spokes");
 
-      function say(text, duration = 3400) {
+      function say(text, duration = 2400) {
         bubble.textContent = text;
         wrapper.classList.add("show-bubble");
         clearTimeout(wrapper._bubbleTimer);
@@ -557,43 +605,56 @@
       }
 
       svg.addEventListener("click", () => {
-        const msg = allMessages[Math.floor(Math.random() * allMessages.length)];
-        say(msg, 3600);
+        const msg = shortMessages[Math.floor(Math.random() * shortMessages.length)];
+        say(msg, 2400);
       });
 
+      // [모드 A] 문서 페이지: 캣휠 + 캣타워 놀이터
       if (isPostPage) {
         let wheelAngle = 0;
         let wheelSpeed = 1.4;
         let lastScrollY = window.scrollY;
+        let onTower = false;
 
-        setTimeout(() => {
-          if (currentArticleMsgs.length > 0) {
-            say(currentArticleMsgs[0], 3500);
+        function toggleTower() {
+          onTower = !onTower;
+          wrapper.classList.toggle("on-tower", onTower);
+          if (onTower) {
+            wrapper.classList.remove("walking");
+            say("캣타워 꼭대기 등반 성공! 🏰💤", 2200);
+          } else {
+            wrapper.classList.add("walking");
+            say("다시 캣휠 달리기! 🎡💨", 2200);
           }
-        }, 900);
+        }
 
         window.addEventListener("scroll", () => {
           const delta = Math.abs(window.scrollY - lastScrollY);
           lastScrollY = window.scrollY;
-          wheelSpeed = Math.min(18, wheelSpeed + delta * 0.14);
+          if (!onTower) {
+            wheelSpeed = Math.min(18, wheelSpeed + delta * 0.14);
+          }
         }, { passive: true });
 
         setInterval(() => {
-          wheelAngle = (wheelAngle + wheelSpeed) % 360;
-          if (wheelSpokes) {
-            wheelSpokes.style.transform = `rotate(${-wheelAngle}deg)`;
+          if (!onTower) {
+            wheelAngle = (wheelAngle + wheelSpeed) % 360;
+            if (wheelSpokes) {
+              wheelSpokes.style.transform = `rotate(${-wheelAngle}deg)`;
+            }
+            const legDuration = Math.max(0.11, 0.45 - wheelSpeed * 0.022).toFixed(2) + "s";
+            wrapper.style.setProperty("--walk-speed", legDuration);
+            wheelSpeed = Math.max(1.4, wheelSpeed * 0.94);
           }
-          const legDuration = Math.max(0.11, 0.45 - wheelSpeed * 0.022).toFixed(2) + "s";
-          wrapper.style.setProperty("--walk-speed", legDuration);
-          wheelSpeed = Math.max(1.4, wheelSpeed * 0.94);
         }, 20);
 
-        document.getElementById("btn-feed").addEventListener("click", () => say("캣휠 운동 후 생선 최고다옹! 🐟", 2400));
-        document.getElementById("btn-play").addEventListener("click", () => { wheelSpeed = 16; say("전력 질주! 💨🎡", 2200); });
+        document.getElementById("btn-feed").addEventListener("click", () => say("캣타워에서 먹는 간식 최고다옹! 🐟", 2200));
+        document.getElementById("btn-play").addEventListener("click", toggleTower);
         document.getElementById("btn-jump").addEventListener("click", triggerJump);
         return;
       }
 
+      // [모드 B] 일반 페이지: 바닥 산책
       const savedPosX = parseFloat(sessionStorage.getItem("cat_pos_x"));
       const savedDir = parseInt(sessionStorage.getItem("cat_dir"), 10);
       const initMaxX = Math.max(260, window.innerWidth - 105);
@@ -637,14 +698,14 @@
         prop.textContent = "🐭";
         prop.style.left = mouseX + "px";
         prop.style.display = "block";
-        say("생쥐다! 잡아라! 🐭⚡", 2800);
+        say("생쥐다! 잡아라! 🐭⚡", 2400);
 
         chaseTimer = setTimeout(() => {
           if (mode === "chase") {
             prop.style.display = "none";
             mode = "walk";
             triggerJump();
-            say("놓쳤지만 재밌었다옹! 💙", 2400);
+            say("놓쳤지만 재밌었다옹! 💙", 2200);
           }
         }, 10000);
       });
@@ -663,11 +724,11 @@
             mode = "pause";
             wrapper.classList.remove("walking");
             prop.style.display = "none";
-            say("냠냠... 배불러요! ♥", 2500);
+            say("냠냠... 배불러요! ♥", 2200);
             setTimeout(() => {
               mode = "walk";
               wrapper.classList.add("walking");
-            }, 2500);
+            }, 2200);
           } else {
             direction = diff > 0 ? 1 : -1;
             posX += direction * 2.8;
