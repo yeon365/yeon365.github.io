@@ -26,13 +26,27 @@ layout: page
     {% endif %}
   </div>
 
-  <ul class="content ps-0 tracer-cat-list">
-    {% for post in target_posts %}
-      <li class="d-flex justify-content-between align-items-center px-md-3">
-        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        <span class="dash flex-grow-1"></span>
-        {% include datetime.html date=post.date class='text-muted small text-nowrap' %}
-      </li>
-    {% endfor %}
-  </ul>
+  {% if target_posts.size > 0 %}
+    <div class="tracer-post-cards">
+      {% for post in target_posts %}
+        <a href="{{ post.url | relative_url }}" class="tracer-post-card">
+          <div class="tpc-top">
+            <span class="tpc-cat">LOG #{{ forloop.rindex }}</span>
+            <span class="tpc-date">{{ post.date | date: "%Y.%m.%d" }}</span>
+          </div>
+          <h3 class="tpc-title">{{ post.title }}</h3>
+          <p class="tpc-excerpt">{{ post.content | strip_html | truncate: 120 }}</p>
+          {% if post.tags.size > 0 %}
+            <div class="tpc-tags">
+              {% for tag in post.tags limit: 4 %}
+                <span>#{{ tag }}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="tracer-empty-box">아직 이 카테고리에 등록된 기록이 없습니다. 🐾</div>
+  {% endif %}
 </div>
