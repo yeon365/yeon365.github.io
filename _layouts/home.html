@@ -1,0 +1,27 @@
+---
+layout: default
+---
+
+<div class="tracer-home-hero">
+  <div class="tracer-badge">MIDNIGHT TRACER // ARCHIVE</div>
+  <h1 class="tracer-hero-title">{{ site.title }}</h1>
+  <p class="tracer-hero-sub">{{ site.tagline }}</p>
+</div>
+
+<div class="category-orbit-grid">
+  {% assign target_cats = "개발|CTF/Wargame|Bug Bounty|블로그/기술문서|논문/컨퍼런스|공모전/자격증" | split: "|" %}
+  {% assign cat_icons = "fas fa-code|fas fa-flag|fas fa-bug|fas fa-file-alt|fas fa-graduation-cap|fas fa-award" | split: "|" %}
+
+  {% for cat_name in target_cats %}
+    {% assign idx = forloop.index0 %}
+    {% assign cat_slug = cat_name | slugify %}
+    {% assign cat_posts = site.categories[cat_name] %}
+    <a href="{{ '/categories/' | append: cat_slug | append: '/' | relative_url }}" class="category-orb">
+      <div class="orb-inner">
+        <i class="{{ cat_icons[idx] }} orb-icon"></i>
+        <span class="orb-title">{{ cat_name }}</span>
+        <span class="orb-count">{{ cat_posts.size | default: 0 }} logs</span>
+      </div>
+    </a>
+  {% endfor %}
+</div>
