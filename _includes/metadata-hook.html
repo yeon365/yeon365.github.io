@@ -1,3 +1,13 @@
+<script>
+  (function () {
+    const savedMode = localStorage.getItem("mode");
+    if (savedMode === "dark" || savedMode === "light") {
+      document.documentElement.setAttribute("data-mode", savedMode);
+      sessionStorage.setItem("mode", savedMode);
+    }
+  })();
+</script>
+
 <style>
   /* 돌아다니는 검은 고양이 본체 */
   #black-cat-pet {
