@@ -639,3 +639,49 @@ footer p {
   text-align: center !important;
   width: 100% !important;
 }
+
+/* =========================================================
+   전역 폰트 통일 (홈, 카테고리, 태그, 아카이브, 정보, 본문 전체)
+   ========================================================= */
+:root {
+  --bs-body-font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif !important;
+  --bs-font-sans-serif: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif !important;
+}
+
+html,
+body,
+h1, h2, h3, h4, h5, h6,
+p, a, span, li, div, button, input, textarea,
+#main-wrapper,
+#tracer-navbar,
+.dynamic-title,
+#page-tag,
+#page-category,
+#archives,
+.content,
+.post-content,
+footer {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif !important;
+}
+
+/* 코드 블록 및 모노스페이스 전용 요소만 Fira Code 유지 */
+code,
+pre,
+kbd,
+samp,
+.tracer-badge,
+.orb-stage,
+.orb-count,
+.tracer-cat-badge,
+.tracer-cat-desc-box .desc-tag,
+#black-cat-bubble {
+  font-family: 'Fira Code', monospace !important;
+}
+
+/* 태그, 아카이브, 정보 페이지 제목 스타일도 카테고리 페이지와 통일 */
+h1.dynamic-title {
+  font-weight: 800 !important;
+  font-size: 1.85rem !important;
+  letter-spacing: -0.02em !important;
+  color: var(--heading-color) !important;
+}
