@@ -10,8 +10,8 @@ lang: ko-KR
 timezone: Asia/Seoul
 
 # jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
-title: Security Archive
-tagline: AI Security · Reversing · Digital Forensics
+title: Trace & Verify
+tagline: Tracing System Artifacts & Verifying AI Integrity
 description: >-
   AI Security, Reverse Engineering, and Digital Forensics Research Archive.
 
@@ -36,7 +36,7 @@ theme_mode:
 cdn:
 
 # the avatar on sidebar, support local or CORS resources
-avatar:
+avatar: /assets/img/avatar.svg
 
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
 social_preview_image:
@@ -130,7 +130,3 @@ jekyll-archives:
   permalinks:
     tag: /tags/:name/
     category: /categories/:name/
-
-    title: Trace & Verify
-tagline: Tracing System Artifacts & Verifying AI Integrity
-avatar: /assets/img/avatar.svg
