@@ -372,8 +372,16 @@
       const svg = document.getElementById("cat-svg");
       const bubble = document.getElementById("black-cat-bubble");
 
-      let posX = 110;
-      let direction = 1;
+      const savedPosX = parseFloat(sessionStorage.getItem("cat_pos_x"));
+      const savedDir = parseInt(sessionStorage.getItem("cat_dir"), 10);
+      const initMaxX = Math.max(260, window.innerWidth - 105);
+
+      let posX = !isNaN(savedPosX) ? Math.max(80, Math.min(initMaxX, savedPosX)) : 110;
+      let direction = (savedDir === 1 || savedDir === -1) ? savedDir : 1;
+
+      wrapper.style.left = posX + "px";
+      svg.style.transform = direction === 1 ? "scaleX(1)" : "scaleX(-1)";
+
       let mode = "walk";
       let fishX = null;
       let mouseX = 300;
@@ -498,6 +506,8 @@
 
         wrapper.style.left = posX + "px";
         svg.style.transform = direction === 1 ? "scaleX(1)" : "scaleX(-1)";
+        sessionStorage.setItem("cat_pos_x", posX.toFixed(1));
+        sessionStorage.setItem("cat_dir", direction);
       }, 20);
 
       setInterval(() => {
