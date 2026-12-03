@@ -1,3 +1,5 @@
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
 <script>
   (function () {
     const savedMode = localStorage.getItem("mode");
@@ -270,10 +272,6 @@
 
         <ul class="tn-menu">
           <li class="tn-item"><a class="tn-link" href="${data ? data.homeUrl : '/'}"><i class="fas fa-paw tn-paw"></i> 홈</a></li>
-          <li class="tn-item">
-            <a class="tn-link" href="${data ? data.categoriesUrl : '/categories/'}"><i class="fas fa-paw tn-paw"></i> 카테고리 <i class="fas fa-caret-down" style="font-size:0.75rem;opacity:0.75;"></i></a>
-            <div class="tn-dropdown"><div class="tn-dd-box">${ddHtml}</div></div>
-          </li>
           <li class="tn-item"><a class="tn-link" href="${data ? data.tagsUrl : '/tags/'}"><i class="fas fa-paw tn-paw"></i> 태그</a></li>
           <li class="tn-item"><a class="tn-link" href="${data ? data.archivesUrl : '/archives/'}"><i class="fas fa-paw tn-paw"></i> 아카이브</a></li>
           <li class="tn-item"><a class="tn-link" href="${data ? data.aboutUrl : '/about/'}"><i class="fas fa-paw tn-paw"></i> 정보</a></li>
