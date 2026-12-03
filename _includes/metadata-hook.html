@@ -22,28 +22,114 @@
     filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
   }
 
+  /* 문서 읽을 때: 오른쪽 아래 캣휠 모드 고정 */
+  #black-cat-pet.wheel-mode {
+    left: auto !important;
+    right: 26px !important;
+    bottom: 20px !important;
+  }
+
   #black-cat-bubble {
     position: absolute;
-    bottom: 84px;
+    bottom: 86px;
     left: 50%;
     transform: translateX(-50%);
     background: #0f172a;
     color: #f1f5f9;
     border: 1.5px solid #38bdf8;
     border-radius: 14px;
-    padding: 6px 12px;
+    padding: 7px 13px;
     font-size: 12.5px;
-    font-family: 'Fira Code', sans-serif;
-    white-space: nowrap;
+    line-height: 1.45;
+    max-width: 260px;
+    white-space: normal;
+    text-align: center;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s ease, transform 0.25s ease;
     box-shadow: 0 4px 14px rgba(0, 71, 171, 0.4);
   }
 
+  #black-cat-pet.wheel-mode #black-cat-bubble {
+    left: auto;
+    right: 0;
+    bottom: 112px;
+    transform: translateX(0);
+    width: max-content;
+    max-width: 270px;
+    text-align: left;
+  }
+
   #black-cat-pet.show-bubble #black-cat-bubble {
     opacity: 1;
     transform: translateX(-50%) translateY(-4px);
+  }
+
+  #black-cat-pet.wheel-mode.show-bubble #black-cat-bubble {
+    transform: translateY(-4px);
+  }
+
+  /* 캣휠 그래픽 (문서 페이지에서만 표시) */
+  #cat-wheel-frame {
+    display: none;
+    position: relative;
+    width: 104px;
+    height: 104px;
+  }
+
+  #black-cat-pet.wheel-mode #cat-wheel-frame {
+    display: block;
+  }
+
+  #cat-wheel-ring {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 5px solid #0047ab;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 55%, rgba(0, 71, 171, 0.22) 100%);
+    box-shadow: 0 0 0 2px #0f172a, inset 0 0 12px rgba(56, 189, 248, 0.35);
+    position: relative;
+    box-sizing: border-box;
+  }
+
+  html[data-mode='dark'] #cat-wheel-ring {
+    border-color: #38bdf8;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.45), inset 0 0 12px rgba(56, 189, 248, 0.25);
+  }
+
+  /* 캣휠 바퀴살 (회전 눈금) */
+  #cat-wheel-spokes {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      repeating-conic-gradient(
+        from 0deg,
+        transparent 0deg 26deg,
+        rgba(56, 189, 248, 0.45) 26deg 30deg
+      );
+  }
+
+  #cat-wheel-stand {
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 72px;
+    height: 10px;
+    background: #0f172a;
+    border: 1.5px solid #38bdf8;
+    border-radius: 6px;
+  }
+
+  /* 캣휠 안에 들어간 고양이 위치 조정 */
+  #black-cat-pet.wheel-mode #cat-svg {
+    position: absolute;
+    bottom: 12px;
+    left: 20px;
+    width: 64px;
+    height: 54px;
+    transform: scaleX(1) !important;
   }
 
   /* 왼쪽 아래 미니 고양이 토글 리모컨 */
@@ -174,19 +260,19 @@
   }
 
   .walking #cat-body-group {
-    animation: cat-walk-bob 0.42s infinite ease-in-out;
+    animation: cat-walk-bob var(--walk-speed, 0.42s) infinite ease-in-out;
   }
 
   .walking #cat-leg-fl,
   .walking #cat-leg-br {
     transform-origin: 22px 34px;
-    animation: leg-front 0.42s infinite ease-in-out;
+    animation: leg-front var(--walk-speed, 0.42s) infinite ease-in-out;
   }
 
   .walking #cat-leg-fr,
   .walking #cat-leg-bl {
     transform-origin: 36px 34px;
-    animation: leg-back 0.42s infinite ease-in-out;
+    animation: leg-back var(--walk-speed, 0.42s) infinite ease-in-out;
   }
 
   #cat-tail {
@@ -207,33 +293,22 @@
   "githubUrl": {{ 'https://github.com/' | append: site.github.username | jsonify }},
   "posts": [
     {% for post in site.posts %}
-      {{ post.title | jsonify }}{% unless forloop.last %},{% endunless %}
+      {
+        "title": {{ post.title | jsonify }},
+        "category": {{ post.categories[0] | default: "기록" | jsonify }},
+        "summary": {{ post.content | strip_html | strip_newlines | truncate: 75 | jsonify }}
+      }{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ],
   "categories": [
     {% assign target_cats = "개발|CTF/Wargame|Bug Bounty|블로그/기술문서|논문/컨퍼런스|공모전/자격증" | split: "|" %}
     {% for cat_name in target_cats %}
       {% assign cat_slug = cat_name | slugify %}
-      {% assign subs = "" | split: "" %}
-      {% for post in site.categories[cat_name] %}
-        {% if post.categories.size > 1 %}
-          {% assign sub_name = post.categories[1] %}
-          {% unless subs contains sub_name %}
-            {% assign subs = subs | push: sub_name %}
-          {% endunless %}
-        {% endif %}
-      {% endfor %}
+      {% assign cat_posts = site.categories[cat_name] %}
       {
         "name": {{ cat_name | jsonify }},
         "url": {{ '/categories/' | append: cat_slug | append: '/' | relative_url | jsonify }},
-        "subs": [
-          {% for s in subs %}
-            {
-              "name": {{ s | jsonify }},
-              "url": {{ '/categories/' | append: s | slugify | append: '/' | relative_url | jsonify }}
-            }{% unless forloop.last %},{% endunless %}
-          {% endfor %}
-        ]
+        "count": {{ cat_posts.size | default: 0 }}
       }{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ]
@@ -255,12 +330,12 @@
       if (document.getElementById("tracer-navbar")) return;
 
       const cats = (data && data.categories) ? data.categories : [];
-      const ddHtml = cats.map(cat => {
-        const subHtml = (cat.subs && cat.subs.length > 0)
-          ? `<div class="tn-dd-subs">` + cat.subs.map(s => `<a class="tn-dd-sub" href="${s.url}">↳ ${s.name}</a>`).join("") + `</div>`
-          : `<div class="tn-dd-subs"><span class="tn-dd-sub" style="opacity:0.55;">하위 카테고리 없음</span></div>`;
-        return `<div class="tn-dd-group"><a class="tn-dd-main" href="${cat.url}">${cat.name}</a>${subHtml}</div>`;
-      }).join("");
+      const ddHtml = cats.map(cat => `
+        <a class="tn-dd-row" href="${cat.url}">
+          <span>🐾 ${cat.name}</span>
+          <span class="tn-dd-cnt">${cat.count}</span>
+        </a>
+      `).join("");
 
       const nav = document.createElement("header");
       nav.id = "tracer-navbar";
@@ -304,18 +379,41 @@
       buildTopNavbar(data);
       if (document.getElementById("black-cat-pet")) return;
 
-      const postTitles = (data && data.posts) ? data.posts : [];
+      const isPostPage = window.location.pathname.includes("/posts/") || !!document.querySelector(".post-content");
+      const postItems = (data && data.posts) ? data.posts : [];
+
+      // 현재 읽고 있는 글의 본문 요약 및 소제목(H2/H3) 추출
+      const currentArticleMsgs = [];
+      if (isPostPage) {
+        const headings = Array.from(document.querySelectorAll(".post-content h2, .post-content h3"))
+          .map(h => h.textContent.trim())
+          .filter(Boolean);
+        headings.forEach(h => {
+          currentArticleMsgs.push(`이 글의 「${h}」 파트 핵심이에요! 🐾`);
+        });
+
+        const paragraphs = Array.from(document.querySelectorAll(".post-content p"))
+          .map(p => p.textContent.trim())
+          .filter(t => t.length > 25);
+        if (paragraphs.length > 0) {
+          const snippet = paragraphs[0].slice(0, 58) + "...";
+          currentArticleMsgs.push(`요약: "${snippet}" 🔍`);
+        }
+      }
+
+      // 전체 글 요약 대사 생성
+      const archiveMsgs = postItems.map(p => `「${p.title}」 — ${p.summary}`);
       const baseMessages = [
         "meow... 🔍",
         "0x00... purr",
         "trace & verify!",
         "야옹 🐈‍⬛",
-        "보안 로그 감시 중...",
-        "오늘도 새로운 기록을 남겨볼까요? 🐾"
+        "보안 로그 감시 중..."
       ];
-      const allMessages = baseMessages.concat(
-        postTitles.map(t => `기록 '${t}' 확인 완료! 🔍`)
-      );
+
+      const allMessages = isPostPage
+        ? currentArticleMsgs.concat(archiveMsgs, ["스크롤하면 캣휠이 더 빨라진다옹! 🎡"])
+        : baseMessages.concat(archiveMsgs);
 
       const prop = document.createElement("div");
       prop.id = "cat-prop";
@@ -342,9 +440,15 @@
 
       const wrapper = document.createElement("div");
       wrapper.id = "black-cat-pet";
-      wrapper.className = "walking";
+      wrapper.className = isPostPage ? "walking wheel-mode" : "walking";
       wrapper.innerHTML = `
         <div id="black-cat-bubble">meow... 🔍</div>
+        <div id="cat-wheel-frame">
+          <div id="cat-wheel-ring">
+            <div id="cat-wheel-spokes"></div>
+          </div>
+          <div id="cat-wheel-stand"></div>
+        </div>
         <svg id="cat-svg" viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
           <g id="cat-body-group">
             <path id="cat-tail" d="M 15 30 Q 4 22 8 11" fill="none" stroke="#18181b" stroke-width="4.5" stroke-linecap="round"/>
@@ -373,7 +477,67 @@
 
       const svg = document.getElementById("cat-svg");
       const bubble = document.getElementById("black-cat-bubble");
+      const wheelSpokes = document.getElementById("cat-wheel-spokes");
 
+      function say(text, duration = 3400) {
+        bubble.textContent = text;
+        wrapper.classList.add("show-bubble");
+        clearTimeout(wrapper._bubbleTimer);
+        wrapper._bubbleTimer = setTimeout(() => {
+          wrapper.classList.remove("show-bubble");
+        }, duration);
+      }
+
+      function triggerJump() {
+        if (wrapper.classList.contains("jumping")) return;
+        wrapper.classList.add("jumping");
+        say("폴짝! 🐾", 1200);
+        setTimeout(() => wrapper.classList.remove("jumping"), 620);
+      }
+
+      svg.addEventListener("click", () => {
+        const msg = allMessages[Math.floor(Math.random() * allMessages.length)];
+        say(msg, 3600);
+      });
+
+      // [모드 A] 문서 읽는 중일 때: 캣휠 회전 + 스크롤 가속
+      if (isPostPage) {
+        let wheelAngle = 0;
+        let wheelSpeed = 1.4; // 기본 천천히 달리기
+        let lastScrollY = window.scrollY;
+
+        setTimeout(() => {
+          if (currentArticleMsgs.length > 0) {
+            say(currentArticleMsgs[0], 3500);
+          }
+        }, 900);
+
+        window.addEventListener("scroll", () => {
+          const delta = Math.abs(window.scrollY - lastScrollY);
+          lastScrollY = window.scrollY;
+          wheelSpeed = Math.min(18, wheelSpeed + delta * 0.14);
+        }, { passive: true });
+
+        setInterval(() => {
+          wheelAngle = (wheelAngle + wheelSpeed) % 360;
+          if (wheelSpokes) {
+            wheelSpokes.style.transform = `rotate(${-wheelAngle}deg)`;
+          }
+          // 속도에 맞춰 고양이 다리 움직임 속도도 빨라짐
+          const legDuration = Math.max(0.11, 0.45 - wheelSpeed * 0.022).toFixed(2) + "s";
+          wrapper.style.setProperty("--walk-speed", legDuration);
+
+          // 스크롤 멈추면 서서히 기본 속도로 감속
+          wheelSpeed = Math.max(1.4, wheelSpeed * 0.94);
+        }, 20);
+
+        document.getElementById("btn-feed").addEventListener("click", () => say("캣휠 운동 후 생선 최고다옹! 🐟", 2400));
+        document.getElementById("btn-play").addEventListener("click", () => { wheelSpeed = 16; say("전력 질주! 💨🎡", 2200); });
+        document.getElementById("btn-jump").addEventListener("click", triggerJump);
+        return;
+      }
+
+      // [모드 B] 일반 페이지: 바닥 산책 + 위치 이어받기
       const savedPosX = parseFloat(sessionStorage.getItem("cat_pos_x"));
       const savedDir = parseInt(sessionStorage.getItem("cat_dir"), 10);
       const initMaxX = Math.max(260, window.innerWidth - 105);
@@ -389,22 +553,6 @@
       let mouseX = 300;
       let mouseDir = 1;
       let chaseTimer = null;
-
-      function say(text, duration = 2600) {
-        bubble.textContent = text;
-        wrapper.classList.add("show-bubble");
-        clearTimeout(wrapper._bubbleTimer);
-        wrapper._bubbleTimer = setTimeout(() => {
-          wrapper.classList.remove("show-bubble");
-        }, duration);
-      }
-
-      function triggerJump() {
-        if (wrapper.classList.contains("jumping")) return;
-        wrapper.classList.add("jumping");
-        say("폴짝! 🐾", 1200);
-        setTimeout(() => wrapper.classList.remove("jumping"), 620);
-      }
 
       document.getElementById("btn-feed").addEventListener("click", () => {
         clearTimeout(chaseTimer);
@@ -446,11 +594,6 @@
       });
 
       document.getElementById("btn-jump").addEventListener("click", triggerJump);
-
-      svg.addEventListener("click", () => {
-        const msg = allMessages[Math.floor(Math.random() * allMessages.length)];
-        say(msg, 2800);
-      });
 
       setInterval(() => {
         if (mode === "pause") return;
