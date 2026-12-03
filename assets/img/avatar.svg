@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="100%" stop-color="#090d16" />
+    </radialGradient>
+    <filter id="eye-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="url(#bg-glow)" />
+  <circle cx="100" cy="100" r="94" fill="none" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="2" />
+  <polygon points="48,92 54,36 86,74" fill="#111827" />
+  <polygon points="56,82 60,48 80,72" fill="#1d4ed8" opacity="0.65" />
+  <polygon points="152,92 146,36 114,74" fill="#111827" />
+  <polygon points="144,82 140,48 120,72" fill="#1d4ed8" opacity="0.65" />
+  <path d="M 55 185 Q 62 142 100 142 Q 138 142 145 185 Z" fill="#111827" />
+  <ellipse cx="100" cy="105" rx="52" ry="44" fill="#111827" />
+  <g filter="url(#eye-glow)">
+    <ellipse cx="80" cy="103" rx="8" ry="10.5" fill="#38bdf8" />
+    <ellipse cx="120" cy="103" rx="8" ry="10.5" fill="#38bdf8" />
+    <ellipse cx="80" cy="103" rx="2.5" ry="7.5" fill="#090d16" />
+    <ellipse cx="120" cy="103" rx="2.5" ry="7.5" fill="#090d16" />
+    <circle cx="82.5" cy="99" r="2.2" fill="#ffffff" />
+    <circle cx="122.5" cy="99" r="2.2" fill="#ffffff" />
+  </g>
+  <polygon points="97,117 103,117 100,121" fill="#475569" />
+  <line x1="42" y1="112" x2="66" y2="115" stroke="#334155" stroke-width="1.8" stroke-linecap="round" />
+  <line x1="44" y1="122" x2="67" y2="121" stroke="#334155" stroke-width="1.8" stroke-linecap="round" />
+  <line x1="158" y1="112" x2="134" y2="115" stroke="#334155" stroke-width="1.8" stroke-linecap="round" />
+  <line x1="156" y1="122" x2="133" y2="121" stroke="#334155" stroke-width="1.8" stroke-linecap="round" />
+</svg>
