@@ -579,3 +579,63 @@ html[data-mode='dark'] .tracer-cat-desc-box .desc-tag {
 html[data-mode='dark'] .tracer-cat-desc-box p {
   color: #e2e8f0;
 }
+
+/* =========================================================
+   게시글 상단 여백 보정 + 이전/다음 글 & 저작권 푸터 중앙 정렬
+   ========================================================= */
+
+/* 상단 고정 바에 글 제목이 잘리지 않도록 여백 확보 */
+#main-wrapper {
+  padding-top: 84px !important;
+}
+
+/* 이전 글 / 다음 글 박스 중앙 정렬 */
+.post-navigation {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  gap: 1rem !important;
+  max-width: 760px !important;
+  margin: 2.5rem auto !important;
+  padding: 0 !important;
+}
+
+.post-navigation .btn {
+  flex: 1 1 0 !important;
+  max-width: 360px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  border-radius: 14px !important;
+}
+
+/* 하단 저작권 표시글 완전 중앙 정렬 */
+footer.px-lg-2,
+footer {
+  width: 100% !important;
+  max-width: 960px !important;
+  margin: 0 auto !important;
+  padding: 1.5rem 1rem 4.5rem !important;
+  background: transparent !important;
+  border-top: none !important;
+  text-align: center !important;
+}
+
+footer > div,
+footer .d-flex {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+  gap: 0.25rem !important;
+}
+
+footer p {
+  margin: 0 auto !important;
+  text-align: center !important;
+  width: 100% !important;
+}
