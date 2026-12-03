@@ -129,3 +129,7 @@ jekyll-archives:
   permalinks:
     tag: /tags/:name/
     category: /categories/:name/
+
+    title: Trace & Verify
+tagline: Tracing System Artifacts & Verifying AI Integrity
+avatar: /assets/img/avatar.svg
