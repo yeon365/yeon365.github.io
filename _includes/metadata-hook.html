@@ -11,7 +11,6 @@
 </script>
 
 <style>
-  /* 돌아다니는 검은 고양이 본체 */
   #black-cat-pet {
     position: fixed;
     bottom: 14px;
@@ -22,7 +21,6 @@
     filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
   }
 
-  /* 문서 읽을 때: 오른쪽 아래 캣휠 모드 고정 */
   #black-cat-pet.wheel-mode {
     left: auto !important;
     right: 26px !important;
@@ -69,7 +67,6 @@
     transform: translateY(-4px);
   }
 
-  /* 캣휠 그래픽 (문서 페이지에서만 표시) */
   #cat-wheel-frame {
     display: none;
     position: relative;
@@ -97,17 +94,11 @@
     box-shadow: 0 0 16px rgba(56, 189, 248, 0.45), inset 0 0 12px rgba(56, 189, 248, 0.25);
   }
 
-  /* 캣휠 바퀴살 (회전 눈금) */
   #cat-wheel-spokes {
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background:
-      repeating-conic-gradient(
-        from 0deg,
-        transparent 0deg 26deg,
-        rgba(56, 189, 248, 0.45) 26deg 30deg
-      );
+    background: repeating-conic-gradient(from 0deg, transparent 0deg 26deg, rgba(56, 189, 248, 0.45) 26deg 30deg);
   }
 
   #cat-wheel-stand {
@@ -122,7 +113,6 @@
     border-radius: 6px;
   }
 
-  /* 캣휠 안에 들어간 고양이 위치 조정 */
   #black-cat-pet.wheel-mode #cat-svg {
     position: absolute;
     bottom: 12px;
@@ -132,7 +122,6 @@
     transform: scaleX(1) !important;
   }
 
-  /* 왼쪽 아래 미니 고양이 토글 리모컨 */
   #cat-dock-wrapper {
     position: fixed;
     bottom: 20px;
@@ -296,7 +285,7 @@
       {
         "title": {{ post.title | jsonify }},
         "category": {{ post.categories[0] | default: "기록" | jsonify }},
-        "summary": {{ post.content | strip_html | strip_newlines | truncate: 75 | jsonify }}
+        "summary": {{ post.content | strip_html | normalize_whitespace | truncate: 75 | jsonify }}
       }{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ],
@@ -322,6 +311,7 @@
         const el = document.getElementById("tracer-site-data");
         return el ? JSON.parse(el.textContent) : null;
       } catch (e) {
+        console.warn("Site data parse fallback:", e);
         return null;
       }
     }
@@ -329,7 +319,16 @@
     function buildTopNavbar(data) {
       if (document.getElementById("tracer-navbar")) return;
 
-      const cats = (data && data.categories) ? data.categories : [];
+      const defaultCats = [
+        { name: "개발", url: "/categories/개발/", count: 0 },
+        { name: "CTF/Wargame", url: "/categories/ctf-wargame/", count: 0 },
+        { name: "Bug Bounty", url: "/categories/bug-bounty/", count: 0 },
+        { name: "블로그/기술문서", url: "/categories/블로그-기술문서/", count: 1 },
+        { name: "논문/컨퍼런스", url: "/categories/논문-컨퍼런스/", count: 0 },
+        { name: "공모전/자격증", url: "/categories/공모전-자격증/", count: 0 }
+      ];
+
+      const cats = (data && data.categories && data.categories.length > 0) ? data.categories : defaultCats;
       const ddHtml = cats.map(cat => `
         <a class="tn-dd-row" href="${cat.url}">
           <span>🐾 ${cat.name}</span>
@@ -404,7 +403,6 @@
 
       const tocLinks = Array.from(tocAside.querySelectorAll(".tnt-link"));
 
-      // 클릭 시 상단바(66px)에 가리지 않도록 부드럽게 스크롤 이동
       tocLinks.forEach(link => {
         link.addEventListener("click", (e) => {
           e.preventDefault();
@@ -417,7 +415,6 @@
         });
       });
 
-      // 현재 읽고 있는 위치의 소제목 자동 하이라이트 (Scroll Spy)
       function updateActiveHeading() {
         const scrollPos = window.scrollY + 115;
         let activeId = headings[0].id;
@@ -448,7 +445,6 @@
       const isPostPage = window.location.pathname.includes("/posts/") || !!document.querySelector(".post-content");
       const postItems = (data && data.posts) ? data.posts : [];
 
-      // 현재 읽고 있는 글의 본문 요약 및 소제목(H2/H3) 추출
       const currentArticleMsgs = [];
       if (isPostPage) {
         const headings = Array.from(document.querySelectorAll(".post-content h2, .post-content h3"))
@@ -467,7 +463,6 @@
         }
       }
 
-      // 전체 글 요약 대사 생성
       const archiveMsgs = postItems.map(p => `「${p.title}」 — ${p.summary}`);
       const baseMessages = [
         "meow... 🔍",
@@ -566,7 +561,6 @@
         say(msg, 3600);
       });
 
-      // [모드 A] 문서 읽는 중일 때: 캣휠 회전 + 스크롤 가속
       if (isPostPage) {
         let wheelAngle = 0;
         let wheelSpeed = 1.4;
@@ -600,7 +594,6 @@
         return;
       }
 
-      // [모드 B] 일반 페이지: 바닥 산책 + 위치 이어받기
       const savedPosX = parseFloat(sessionStorage.getItem("cat_pos_x"));
       const savedDir = parseInt(sessionStorage.getItem("cat_dir"), 10);
       const initMaxX = Math.max(260, window.innerWidth - 105);
