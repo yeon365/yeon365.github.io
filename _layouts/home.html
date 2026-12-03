@@ -3,7 +3,7 @@ layout: default
 ---
 
 <div class="tracer-home-hero">
-  <div class="tracer-badge">MIDNIGHT TRACER // ARCHIVE</div>
+  <div class="tracer-badge">🐾 BUTLER'S LAB // MIDNIGHT TRACER</div>
   <h1 class="tracer-hero-title">{{ site.title }}</h1>
   <p class="tracer-hero-sub">{{ site.tagline }}</p>
 </div>
@@ -14,10 +14,13 @@ layout: default
 
   {% for cat_name in target_cats %}
     {% assign idx = forloop.index0 %}
+    {% assign num = forloop.index %}
     {% assign cat_slug = cat_name | slugify %}
     {% assign cat_posts = site.categories[cat_name] %}
     <a href="{{ '/categories/' | append: cat_slug | append: '/' | relative_url }}" class="category-orb">
+      <div class="orb-paw-badge" title="야옹! 🐾">🐾</div>
       <div class="orb-inner">
+        <span class="orb-stage">DESK 0{{ num }}</span>
         <i class="{{ cat_icons[idx] }} orb-icon"></i>
         <span class="orb-title">{{ cat_name }}</span>
         <span class="orb-count">{{ cat_posts.size | default: 0 }} logs</span>
