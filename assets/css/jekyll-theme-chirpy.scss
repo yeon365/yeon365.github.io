@@ -8,7 +8,7 @@
 ';
 
 /* =========================================================
-   The Midnight Tracer — Custom Top Bar + 6 Category Orbs
+   Midnight Cat's Desk — Butler's Lab + Paw Jelly Orbs
    ========================================================= */
 
 html[data-mode='dark'] {
@@ -16,15 +16,33 @@ html[data-mode='dark'] {
   --card-bg: #111827;
   --link-color: #38bdf8;
   --toc-highlight: #38bdf8;
+  --grid-line: rgba(56, 189, 248, 0.08);
+  --orb-bg: #111827;
+  --orb-border: #38bdf8;
+  --orb-shadow: #0047ab;
 }
 
 html:not([data-mode]),
 html[data-mode='light'] {
+  --main-bg: #f8fafc;
   --link-color: #0047ab;
   --toc-highlight: #0047ab;
+  --grid-line: rgba(0, 71, 171, 0.075);
+  --orb-bg: #ffffff;
+  --orb-border: #0f172a;
+  --orb-shadow: #0047ab;
 }
 
-/* 1. 기본 Chirpy 사이드바 & 불필요한 우측 패널 제거 */
+/* 1. 전체 화면 모눈종이(연구실 노트) 배경 */
+body {
+  background-color: var(--main-bg) !important;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px) !important;
+  background-size: 28px 28px !important;
+}
+
+/* 기본 Chirpy 사이드바 & 우측 패널 숨김 */
 #sidebar,
 #panel-wrapper,
 #sidebar-trigger {
@@ -35,6 +53,7 @@ html[data-mode='light'] {
   margin-left: 0 !important;
   padding-top: 66px !important;
   width: 100% !important;
+  background: transparent !important;
 }
 
 #topbar-wrapper {
@@ -51,7 +70,7 @@ main.col-12 {
   flex: 0 0 100% !important;
 }
 
-/* 2. 새로 만든 상단 고정 내비게이션 바 (#tracer-navbar) */
+/* 2. 상단 고정 내비게이션 바 (#tracer-navbar) */
 #tracer-navbar {
   position: fixed;
   top: 0;
@@ -63,7 +82,7 @@ main.col-12 {
   justify-content: space-between;
   padding: 0 2.5rem;
   background: rgba(8, 11, 18, 0.92);
-  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+  border-bottom: 1.5px solid rgba(56, 189, 248, 0.3);
   backdrop-filter: blur(12px);
   z-index: 9000;
   box-sizing: border-box;
@@ -72,7 +91,7 @@ main.col-12 {
 html:not([data-mode]) #tracer-navbar,
 html[data-mode='light'] #tracer-navbar {
   background: rgba(255, 255, 255, 0.92);
-  border-bottom: 1px solid rgba(0, 71, 171, 0.18);
+  border-bottom: 1.5px solid rgba(0, 71, 171, 0.22);
 }
 
 .tn-brand {
@@ -198,7 +217,6 @@ html[data-mode='light'] .tn-link:hover {
   color: #38bdf8 !important;
 }
 
-/* 상단 우측 소셜 & 다크모드 전환 버튼 */
 .tn-actions {
   display: flex;
   align-items: center;
@@ -210,7 +228,7 @@ html[data-mode='light'] .tn-link:hover {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border: 1px solid rgba(56, 189, 248, 0.35);
   background: transparent;
   color: inherit !important;
   display: flex;
@@ -239,76 +257,111 @@ html[data-mode='light'] .tn-link:hover {
   }
 }
 
-/* 3. 홈 화면 히어로 & 6개 동그라미 카테고리 그리드 */
+/* 3. 밤의 집사 연구실 히어로 헤더 */
 .tracer-home-hero {
   text-align: center;
-  margin: 2rem 0 2.6rem;
+  margin: 1.8rem 0 2.6rem;
 }
 
 .tracer-badge {
   display: inline-block;
   font-family: 'Fira Code', monospace;
-  font-size: 0.78rem;
-  color: #38bdf8;
-  background: rgba(30, 58, 138, 0.25);
-  border: 1px solid rgba(56, 189, 248, 0.4);
-  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #0047ab;
+  border: 2px solid #0f172a;
+  box-shadow: 3px 3px 0px #0f172a;
+  padding: 5px 14px;
   border-radius: 999px;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.9rem;
+}
+
+html[data-mode='dark'] .tracer-badge {
+  color: #090d16;
+  background: #38bdf8;
+  border-color: #38bdf8;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
 }
 
 .tracer-hero-title {
-  font-size: 2.1rem;
-  font-weight: 800;
+  font-size: 2.25rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
   margin-bottom: 0.4rem;
 }
 
 .tracer-hero-sub {
-  opacity: 0.75;
+  opacity: 0.78;
   font-size: 0.98rem;
 }
 
+/* 4. 발바닥 젤리(🐾) 6개 카테고리 동그라미 그리드 */
 .category-orbit-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2.2rem;
+  gap: 2.4rem;
   justify-items: center;
   max-width: 780px;
-  margin: 0 auto 6rem;
+  margin: 0 auto 6.5rem;
 }
 
 @media (max-width: 768px) {
   .category-orbit-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
+    gap: 1.6rem;
   }
 }
 
 .category-orb {
-  width: 195px;
-  height: 195px;
+  position: relative;
+  width: 198px;
+  height: 198px;
   border-radius: 50%;
-  border: 2px solid rgba(56, 189, 248, 0.45);
-  background: radial-gradient(circle at 30% 30%, rgba(30, 58, 138, 0.25), rgba(15, 23, 42, 0.85));
+  border: 2.5px solid var(--orb-border);
+  background: var(--orb-bg);
   display: flex;
   align-items: center;
   justify-content: center;
   text-decoration: none !important;
   color: inherit !important;
-  box-shadow: 0 8px 24px rgba(0, 71, 171, 0.2);
-  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
-}
-
-html:not([data-mode]) .category-orb,
-html[data-mode='light'] .category-orb {
-  background: radial-gradient(circle at 30% 30%, rgba(0, 71, 171, 0.08), #ffffff);
-  border-color: rgba(0, 71, 171, 0.35);
+  box-shadow: 6px 6px 0px var(--orb-shadow);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
 }
 
 .category-orb:hover {
-  transform: translateY(-6px) scale(1.04);
+  transform: translate(-3px, -5px);
+  box-shadow: 10px 11px 0px var(--orb-shadow);
+}
+
+/* 우측 상단 발바닥 젤리 배지 */
+.orb-paw-badge {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #0047ab;
+  border: 2px solid #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: 2px 2px 0px #0f172a;
+  transform: rotate(14deg) scale(0.92);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+}
+
+html[data-mode='dark'] .orb-paw-badge {
+  background: #1e3a8a;
   border-color: #38bdf8;
-  box-shadow: 0 12px 32px rgba(56, 189, 248, 0.4);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+}
+
+.category-orb:hover .orb-paw-badge {
+  transform: rotate(24deg) scale(1.16);
+  background: #38bdf8;
 }
 
 .orb-inner {
@@ -319,25 +372,55 @@ html[data-mode='light'] .category-orb {
   padding: 1rem;
 }
 
-.orb-icon {
-  font-size: 1.6rem;
-  color: #38bdf8;
-  margin-bottom: 0.65rem;
+.orb-stage {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #0047ab;
+  background: rgba(0, 71, 171, 0.1);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 0.45rem;
 }
 
-html:not([data-mode]) .orb-icon,
-html[data-mode='light'] .orb-icon {
+html[data-mode='dark'] .orb-stage {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.orb-icon {
+  font-size: 1.55rem;
   color: #0047ab;
+  margin-bottom: 0.45rem;
+}
+
+html[data-mode='dark'] .orb-icon {
+  color: #38bdf8;
 }
 
 .orb-title {
-  font-weight: 700;
+  font-weight: 800;
   font-size: 1.02rem;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
 }
 
 .orb-count {
   font-family: 'Fira Code', monospace;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   opacity: 0.65;
+}
+
+/* 5. 하단 집사 책상(바닥 트랙) 라인 */
+body::after {
+  content: '';
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 15px;
+  background: linear-gradient(90deg, #0047ab, #38bdf8, #0047ab);
+  border-top: 2px solid #0f172a;
+  z-index: 99980;
+  pointer-events: none;
 }
