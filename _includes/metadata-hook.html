@@ -293,6 +293,7 @@
         const next = current === "dark" ? "light" : "dark";
         html.setAttribute("data-mode", next);
         localStorage.setItem("mode", next);
+        sessionStorage.setItem("mode", next);
       });
     }
 
