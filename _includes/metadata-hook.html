@@ -198,7 +198,7 @@
       "trace & verify!",
       "야옹 🐈‍⬛",
       "보안 로그 감시 중...",
-      "클릭하면 점프해요!"
+      "오늘도 새로운 기록을 남겨볼까요? 🐾"
     ];
 
     const allMessages = baseMessages.concat(
@@ -390,7 +390,6 @@
 
         const minX = 85;
         const maxX = Math.max(260, window.innerWidth - 110);
-        // 고양이와 반대편에서 생쥐 등장
         mouseX = posX < (minX + maxX) / 2 ? maxX - 40 : minX + 40;
         mouseDir = mouseX > posX ? 1 : -1;
 
@@ -399,7 +398,6 @@
         prop.style.display = "block";
         say("생쥐다! 잡아라! 🐭⚡", 2800);
 
-        // 10초 동안 신나게 추격전 후 종료
         chaseTimer = setTimeout(() => {
           if (mode === "chase") {
             prop.style.display = "none";
@@ -410,21 +408,20 @@
         }, 10000);
       });
 
-      // ⬆️ 점프
+      // ⬆️ 점프 (리모컨 전용)
       document.getElementById("btn-jump").addEventListener("click", triggerJump);
 
-      // 고양이 클릭 시 대사 + 점프
+      // 고양이 클릭 시 점프 없이 대사만 출력
       svg.addEventListener("click", () => {
         const msg = allMessages[Math.floor(Math.random() * allMessages.length)];
         say(msg, 2800);
-        triggerJump();
       });
 
       // 메인 애니메이션 & 실시간 AI 루프
       setInterval(() => {
         if (mode === "pause") return;
 
-        const minX = 80; // 왼쪽 리모컨 버튼과 겹치지 않도록 여유 확보
+        const minX = 80;
         const maxX = Math.max(260, window.innerWidth - 105);
 
         if (mode === "feed" && fishX !== null) {
@@ -443,34 +440,28 @@
             posX += direction * 2.8;
           }
         } else if (mode === "chase") {
-          // 1. 생쥐 AI: 고양이가 가까워지면 반대 방향으로 급회전해서 도망침
           const dist = mouseX - posX;
           if (Math.abs(dist) < 170) {
             mouseDir = dist >= 0 ? 1 : -1;
           }
-          // 벽에 닿으면 반대로 튕겨서 회피
           if (mouseX >= maxX - 10) mouseDir = -1;
           if (mouseX <= minX + 10) mouseDir = 1;
 
-          mouseX += mouseDir * 3.1; // 생쥐 이동 속도
+          mouseX += mouseDir * 3.1;
           mouseX = Math.max(minX, Math.min(maxX, mouseX));
 
           prop.style.left = mouseX + "px";
-          // 🐭 이모지는 기본적으로 왼쪽을 보고 있으므로 오른쪽 이동 시 좌우 반전
           prop.style.transform = mouseDir === 1 ? "scaleX(-1)" : "scaleX(1)";
 
-          // 2. 고양이 AI: 생쥐 위치를 실시간 추적하며 질주
           const chaseDiff = mouseX - posX;
           direction = chaseDiff >= 0 ? 1 : -1;
           posX += direction * 2.85;
 
-          // 고양이가 생쥐를 거의 잡았을 때 생쥐가 점프하듯 훅 도망치며 긴장감 연출
           if (Math.abs(chaseDiff) < 28) {
             mouseX = posX > (minX + maxX) / 2 ? minX + 30 : maxX - 30;
             triggerJump();
           }
         } else {
-          // 평소 산책 모드
           posX += 1.3 * direction;
           if (posX >= maxX) {
             posX = maxX;
