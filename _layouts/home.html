@@ -28,3 +28,28 @@ layout: default
     </a>
   {% endfor %}
 </div>
+
+<!-- 홈 화면 하단: 최근 작성한 글 섹션 -->
+<section class="tracer-recent-section">
+  <div class="tracer-section-header">
+    <h2><i class="fas fa-paw"></i> 최근 작성한 로그</h2>
+    <a href="{{ '/archives/' | relative_url }}" class="tracer-more-link">전체 보기 →</a>
+  </div>
+
+  {% if site.posts.size > 0 %}
+    <div class="tracer-post-cards">
+      {% for post in site.posts limit: 5 %}
+        <a href="{{ post.url | relative_url }}" class="tracer-post-card">
+          <div class="tpc-top">
+            <span class="tpc-cat">{{ post.categories[0] | default: "LOG" }}</span>
+            <span class="tpc-date">{{ post.date | date: "%Y.%m.%d" }}</span>
+          </div>
+          <h3 class="tpc-title">{{ post.title }}</h3>
+          <p class="tpc-excerpt">{{ post.content | strip_html | truncate: 115 }}</p>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="tracer-empty-box">아직 작성된 로그가 없습니다. 첫 번째 기록을 남겨보세요! 🐾</div>
+  {% endif %}
+</section>
