@@ -184,59 +184,69 @@
   }
 </style>
 
+<!-- Jekyll 데이터를 JS 문법 충돌 없이 안전하게 전달하는 데이터 블록 -->
+<script id="tracer-site-data" type="application/json">
+{
+  "title": {{ site.title | jsonify }},
+  "homeUrl": {{ '/' | relative_url | jsonify }},
+  "avatarUrl": {{ '/assets/img/avatar.svg' | relative_url | jsonify }},
+  "categoriesUrl": {{ '/categories/' | relative_url | jsonify }},
+  "tagsUrl": {{ '/tags/' | relative_url | jsonify }},
+  "archivesUrl": {{ '/archives/' | relative_url | jsonify }},
+  "aboutUrl": {{ '/about/' | relative_url | jsonify }},
+  "githubUrl": {{ 'https://github.com/' | append: site.github.username | jsonify }},
+  "posts": [
+    {% for post in site.posts %}
+      {{ post.title | jsonify }}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ],
+  "categories": [
+    {% assign target_cats = "개발|CTF/Wargame|Bug Bounty|블로그/기술문서|논문/컨퍼런스|공모전/자격증" | split: "|" %}
+    {% for cat_name in target_cats %}
+      {% assign cat_slug = cat_name | slugify %}
+      {% assign subs = "" | split: "" %}
+      {% for post in site.categories[cat_name] %}
+        {% if post.categories.size > 1 %}
+          {% assign sub_name = post.categories[1] %}
+          {% unless subs contains sub_name %}
+            {% assign subs = subs | push: sub_name %}
+          {% endunless %}
+        {% endif %}
+      {% endfor %}
+      {
+        "name": {{ cat_name | jsonify }},
+        "url": {{ '/categories/' | append: cat_slug | append: '/' | relative_url | jsonify }},
+        "subs": [
+          {% for s in subs %}
+            {
+              "name": {{ s | jsonify }},
+              "url": {{ '/categories/' | append: s | slugify | append: '/' | relative_url | jsonify }}
+            }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ]
+      }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>
+
 <script>
   (function () {
-    const postTitles = [
-      {% for post in site.posts %}
-        {{ post.title | jsonify }},
-      {% endfor %}
-    ];
+    function getSiteData() {
+      try {
+        const el = document.getElementById("tracer-site-data");
+        return el ? JSON.parse(el.textContent) : null;
+      } catch (e) {
+        console.error("Tracer data parse error:", e);
+        return null;
+      }
+    }
 
-    const baseMessages = [
-      "meow... 🔍",
-      "0x00... purr",
-      "trace & verify!",
-      "야옹 🐈‍⬛",
-      "보안 로그 감시 중...",
-      "오늘도 새로운 기록을 남겨볼까요? 🐾"
-    ];
-
-    const allMessages = baseMessages.concat(
-      postTitles.map(t => `기록 '${t}' 확인 완료! 🔍`)
-    );
-
-    const categoryTree = [
-      {% assign target_cats = "개발|CTF/Wargame|Bug Bounty|블로그/기술문서|논문/컨퍼런스|공모전/자격증" | split: "|" %}
-      {% for cat_name in target_cats %}
-        {% assign cat_slug = cat_name | slugify %}
-        {% assign subs = "" | split: "" %}
-        {% for post in site.categories[cat_name] %}
-          {% if post.categories.size > 1 %}
-            {% assign sub_name = post.categories[1] %}
-            {% unless subs contains sub_name %}
-              {% assign subs = subs | push: sub_name %}
-            {% endunless %}
-          {% endif %}
-        {% endfor %}
-        {
-          name: {{ cat_name | jsonify }},
-          url: {{ '/categories/' | append: cat_slug | append: '/' | relative_url | jsonify }},
-          subs: [
-            {% for s in subs %}
-              {
-                name: {{ s | jsonify }},
-                url: {{ '/categories/' | append: s | slugify | append: '/' | relative_url | jsonify }}
-              },
-            {% endfor %}
-          ]
-        },
-      {% endfor %}
-    ];
-
-    function buildTopNavbar() {
+    function buildTopNavbar(data) {
       if (document.getElementById("tracer-navbar")) return;
 
-      const ddHtml = categoryTree.map(cat => {
+      const cats = (data && data.categories) ? data.categories : [];
+      const ddHtml = cats.map(cat => {
         const subHtml = (cat.subs && cat.subs.length > 0)
           ? `<div class="tn-dd-subs">` + cat.subs.map(s => `<a class="tn-dd-sub" href="${s.url}">↳ ${s.name}</a>`).join("") + `</div>`
           : `<div class="tn-dd-subs"><span class="tn-dd-sub" style="opacity:0.45;">하위 카테고리 없음</span></div>`;
@@ -246,24 +256,24 @@
       const nav = document.createElement("header");
       nav.id = "tracer-navbar";
       nav.innerHTML = `
-        <a class="tn-brand" href="{{ '/' | relative_url }}">
-          <img src="{{ '/assets/img/avatar.svg' | relative_url }}" alt="avatar">
-          <span>{{ site.title }}</span>
+        <a class="tn-brand" href="${data ? data.homeUrl : '/'}">
+          <img src="${data ? data.avatarUrl : '/assets/img/avatar.svg'}" alt="avatar">
+          <span>${data ? data.title : 'Trace & Verify'}</span>
         </a>
 
         <ul class="tn-menu">
-          <li class="tn-item"><a class="tn-link" href="{{ '/' | relative_url }}"><i class="fas fa-home"></i> 홈</a></li>
+          <li class="tn-item"><a class="tn-link" href="${data ? data.homeUrl : '/'}"><i class="fas fa-home"></i> 홈</a></li>
           <li class="tn-item">
-            <a class="tn-link" href="{{ '/categories/' | relative_url }}"><i class="fas fa-stream"></i> 카테고리 <i class="fas fa-caret-down" style="font-size:0.75rem;opacity:0.7;"></i></a>
+            <a class="tn-link" href="${data ? data.categoriesUrl : '/categories/'}"><i class="fas fa-stream"></i> 카테고리 <i class="fas fa-caret-down" style="font-size:0.75rem;opacity:0.7;"></i></a>
             <div class="tn-dropdown"><div class="tn-dd-box">${ddHtml}</div></div>
           </li>
-          <li class="tn-item"><a class="tn-link" href="{{ '/tags/' | relative_url }}"><i class="fas fa-tags"></i> 태그</a></li>
-          <li class="tn-item"><a class="tn-link" href="{{ '/archives/' | relative_url }}"><i class="fas fa-archive"></i> 아카이브</a></li>
-          <li class="tn-item"><a class="tn-link" href="{{ '/about/' | relative_url }}"><i class="fas fa-info-circle"></i> 정보</a></li>
+          <li class="tn-item"><a class="tn-link" href="${data ? data.tagsUrl : '/tags/'}"><i class="fas fa-tags"></i> 태그</a></li>
+          <li class="tn-item"><a class="tn-link" href="${data ? data.archivesUrl : '/archives/'}"><i class="fas fa-archive"></i> 아카이브</a></li>
+          <li class="tn-item"><a class="tn-link" href="${data ? data.aboutUrl : '/about/'}"><i class="fas fa-info-circle"></i> 정보</a></li>
         </ul>
 
         <div class="tn-actions">
-          <a class="tn-icon-btn" href="https://github.com/{{ site.github.username }}" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+          <a class="tn-icon-btn" href="${data ? data.githubUrl : 'https://github.com/yeon365'}" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
           <button class="tn-icon-btn" id="tn-theme-toggle" type="button" title="다크/라이트 모드 전환"><i class="fas fa-adjust"></i></button>
         </div>
       `;
@@ -279,15 +289,28 @@
       });
     }
 
-    function initBlackCat() {
-      buildTopNavbar();
+    function initAll() {
+      const data = getSiteData();
+      buildTopNavbar(data);
       if (document.getElementById("black-cat-pet")) return;
+
+      const postTitles = (data && data.posts) ? data.posts : [];
+      const baseMessages = [
+        "meow... 🔍",
+        "0x00... purr",
+        "trace & verify!",
+        "야옹 🐈‍⬛",
+        "보안 로그 감시 중...",
+        "오늘도 새로운 기록을 남겨볼까요? 🐾"
+      ];
+      const allMessages = baseMessages.concat(
+        postTitles.map(t => `기록 '${t}' 확인 완료! 🔍`)
+      );
 
       const prop = document.createElement("div");
       prop.id = "cat-prop";
       document.body.appendChild(prop);
 
-      // 왼쪽 아래 미니 고양이 토글 버튼 + 위로 열리는 리모컨 패널
       const dockWrapper = document.createElement("div");
       dockWrapper.id = "cat-dock-wrapper";
       dockWrapper.innerHTML = `
@@ -297,7 +320,7 @@
           <button class="cat-btn" id="btn-jump" type="button">⬆️ 점프</button>
         </div>
         <button id="cat-dock-toggle" type="button" title="고양이 리모컨 열기/닫기">
-          <img src="{{ '/assets/img/avatar.svg' | relative_url }}" alt="cat remote">
+          <img src="${data ? data.avatarUrl : '/assets/img/avatar.svg'}" alt="cat remote">
         </button>
       `;
       document.body.appendChild(dockWrapper);
@@ -343,10 +366,8 @@
 
       let posX = 110;
       let direction = 1;
-      let mode = "walk"; // walk | pause | feed | chase
+      let mode = "walk";
       let fishX = null;
-
-      // 실시간 생쥐 AI 상태
       let mouseX = 300;
       let mouseDir = 1;
       let chaseTimer = null;
@@ -367,7 +388,6 @@
         setTimeout(() => wrapper.classList.remove("jumping"), 620);
       }
 
-      // 🐟 밥주기
       document.getElementById("btn-feed").addEventListener("click", () => {
         clearTimeout(chaseTimer);
         mode = "feed";
@@ -382,7 +402,6 @@
         say("생선이다! 🐟💨", 2000);
       });
 
-      // 🐭 놀아주기 (실시간으로 고양이를 피해 도망치는 생쥐 추격전)
       document.getElementById("btn-play").addEventListener("click", () => {
         clearTimeout(chaseTimer);
         mode = "chase";
@@ -408,16 +427,13 @@
         }, 10000);
       });
 
-      // ⬆️ 점프 (리모컨 전용)
       document.getElementById("btn-jump").addEventListener("click", triggerJump);
 
-      // 고양이 클릭 시 점프 없이 대사만 출력
       svg.addEventListener("click", () => {
         const msg = allMessages[Math.floor(Math.random() * allMessages.length)];
         say(msg, 2800);
       });
 
-      // 메인 애니메이션 & 실시간 AI 루프
       setInterval(() => {
         if (mode === "pause") return;
 
@@ -476,7 +492,6 @@
         svg.style.transform = direction === 1 ? "scaleX(1)" : "scaleX(-1)";
       }, 20);
 
-      // 평소 산책 중 가끔 점프하거나 쉬기
       setInterval(() => {
         if (mode !== "walk") return;
         const r = Math.random();
@@ -496,9 +511,9 @@
     }
 
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initBlackCat);
+      document.addEventListener("DOMContentLoaded", initAll);
     } else {
-      initBlackCat();
+      initAll();
     }
   })();
 </script>
