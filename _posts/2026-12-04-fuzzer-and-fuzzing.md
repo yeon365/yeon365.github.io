@@ -1,5 +1,5 @@
 ---
-title: "[Bug Bounty] 퍼징(Fuzzing)의 원리와 대표적인 퍼저(AFL++, Jackalope, Google Fuzzing) 비교"
+title: "퍼징 원리와 퍼저 비교"
 date: 2026-12-04 17:35:00 +0900
 categories: [Bug Bounty]
 tags: [fuzzing, fuzzer, aflplusplus, jackalope, bug-bounty, sanitizer]
