@@ -1117,11 +1117,11 @@ html[data-mode='dark'] .search-result-item:hover {
 }
 
 /* =========================================================
-   아카이브(#archives) 글자 잘림 방지 및 카드 스타일
+   아카이브(#archives) 날짜·제목 짤림 해결 및 카드 스타일
    ========================================================= */
 #archives {
   margin-top: 1.5rem !important;
-  padding-left: 0.25rem !important;
+  padding-left: 1.75rem !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
@@ -1139,8 +1139,9 @@ html[data-mode='dark'] .search-result-item:hover {
   box-shadow: 3px 3px 0px #0f172a !important;
   padding: 4px 14px !important;
   border-radius: 999px !important;
-  margin-top: 1.5rem !important;
+  margin-top: 1.25rem !important;
   margin-bottom: 1rem !important;
+  margin-left: -1.75rem !important;
 }
 
 html[data-mode='dark'] #archives .year {
@@ -1152,18 +1153,18 @@ html[data-mode='dark'] #archives .year {
 
 #archives ul {
   list-style: none !important;
-  padding-left: 1.15rem !important;
-  margin-left: 0.65rem !important;
-  border-left: 2px solid rgba(0, 71, 171, 0.3) !important;
+  padding-left: 1.35rem !important;
+  margin-left: 0 !important;
+  border-left: 2px solid rgba(0, 71, 171, 0.32) !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 0.85rem !important;
+  gap: 0.9rem !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
 
 html[data-mode='dark'] #archives ul {
-  border-left-color: rgba(56, 189, 248, 0.35) !important;
+  border-left-color: rgba(56, 189, 248, 0.38) !important;
 }
 
 #archives ul li {
@@ -1171,8 +1172,8 @@ html[data-mode='dark'] #archives ul {
   display: flex !important;
   align-items: center !important;
   flex-wrap: wrap !important;
-  gap: 0.55rem 0.85rem !important;
-  padding: 0.95rem 1.25rem !important;
+  gap: 0.5rem 0.75rem !important;
+  padding: 0.95rem 1.2rem !important;
   border-radius: 14px !important;
   border: 2px solid #0f172a !important;
   background: #ffffff !important;
@@ -1192,10 +1193,11 @@ html[data-mode='dark'] #archives ul li {
 #archives ul li::before {
   content: '🐾' !important;
   position: absolute !important;
-  left: -1.85rem !important;
+  left: -2.05rem !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
   font-size: 0.85rem !important;
+  line-height: 1 !important;
   background: var(--main-bg) !important;
   padding: 2px !important;
   border-radius: 50% !important;
@@ -1210,21 +1212,20 @@ html[data-mode='dark'] #archives ul li:hover {
   box-shadow: 7px 7px 0px #38bdf8 !important;
 }
 
-#archives ul li .date,
-#archives ul li span.dash {
-  flex-shrink: 0 !important;
+/* 날짜(일 / 월) 개별 span에 각자 배지 주지 않고 깔끔하게 이어 붙이기 */
+#archives ul li span.date {
   font-family: 'Fira Code', monospace !important;
   font-size: 0.8rem !important;
   font-weight: 700 !important;
   color: #0047ab !important;
   background: rgba(0, 71, 171, 0.1) !important;
-  padding: 3px 8px !important;
-  border-radius: 8px !important;
+  padding: 3px 6px !important;
+  border-radius: 6px !important;
   white-space: nowrap !important;
+  flex-shrink: 0 !important;
 }
 
-html[data-mode='dark'] #archives ul li .date,
-html[data-mode='dark'] #archives ul li span.dash {
+html[data-mode='dark'] #archives ul li span.date {
   color: #38bdf8 !important;
   background: rgba(56, 189, 248, 0.16) !important;
 }
@@ -1247,9 +1248,13 @@ html[data-mode='dark'] #archives ul li span.dash {
 }
 
 @media (max-width: 640px) {
+  #archives {
+    padding-left: 1.35rem !important;
+  }
+  #archives .year {
+    margin-left: -1.35rem !important;
+  }
   #archives ul li {
-    flex-direction: column !important;
     align-items: flex-start !important;
-    gap: 0.45rem !important;
   }
 }
