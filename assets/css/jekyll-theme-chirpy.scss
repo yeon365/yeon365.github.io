@@ -1340,3 +1340,10 @@ footer div {
   margin-left: auto !important;
   margin-right: auto !important;
 }
+
+/* 아카이브 글 제목에 표시되는 회색 동그라미 제거 */
+#archives ul li a::before,
+#archives ul li a::after {
+  content: none !important;
+  display: none !important;
+}
