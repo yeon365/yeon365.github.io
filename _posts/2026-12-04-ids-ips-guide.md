@@ -1,5 +1,5 @@
 ---
-title: "[Network Security] IDS와 IPS란? 침입 탐지 및 방지 시스템의 동작 원리와 활용 방법"
+title: "IDS와 IPS란?"
 date: 2026-12-04 17:30:00 +0900
 categories: [블로그/기술문서]
 tags: [network-security, ids, ips, firewall, siem]
