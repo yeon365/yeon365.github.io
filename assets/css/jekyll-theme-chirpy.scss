@@ -625,7 +625,7 @@ html[data-mode='dark'] .tracer-empty-box {
   color: #94a3b8;
 }
 
-/* 6. 카테고리 헤더 & 포스트 네비게이션 & 푸터 */
+/* 6. 카테고리 헤더 */
 .tracer-cat-header {
   margin-bottom: 2rem;
 }
@@ -702,57 +702,134 @@ html[data-mode='dark'] .tracer-cat-desc-box p {
   color: #e2e8f0;
 }
 
-.post-navigation {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: stretch !important;
-  gap: 1rem !important;
-  max-width: 760px !important;
-  margin: 2.5rem auto !important;
-  padding: 0 !important;
+/* =========================================================
+   관련된 글 · 이전/다음 글 · 저작권 표시글 중앙 정렬
+   ========================================================= */
+
+/* 1. 관련된 글 영역 중앙 정렬 */
+#related-posts,
+.related-posts,
+section.related-posts,
+[class*='related-post'] {
+  max-width: 780px !important;
+  width: 100% !important;
+  margin: 2.5rem auto 1.5rem !important;
+  float: none !important;
+  box-sizing: border-box !important;
 }
 
-.post-navigation .btn {
-  flex: 1 1 0 !important;
-  max-width: 360px !important;
+#related-posts h2,
+#related-posts h3,
+.related-posts h2,
+.related-posts h3,
+section.related-posts h2,
+section.related-posts h3 {
+  text-align: center !important;
+  margin-bottom: 1rem !important;
+}
+
+#related-posts .card-group,
+#related-posts .row,
+.related-posts .card-group,
+.related-posts .row,
+section.related-posts .row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1rem !important;
+  margin: 0 auto !important;
+}
+
+@media (max-width: 768px) {
+  #related-posts .card-group,
+  #related-posts .row,
+  .related-posts .card-group,
+  .related-posts .row,
+  section.related-posts .row {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* 2. 이전 글 / 다음 글 카드 중앙 배치 */
+.post-navigation,
+nav.post-navigation,
+.pagination.post-navigation {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1rem !important;
+  max-width: 780px !important;
+  width: 100% !important;
+  margin: 1.5rem auto 2rem !important;
+  padding: 0 !important;
+  float: none !important;
+  box-sizing: border-box !important;
+}
+
+.post-navigation > *,
+.post-navigation .btn,
+.post-navigation a {
+  width: 100% !important;
+  max-width: none !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
   text-align: center !important;
+  margin: 0 !important;
   border-radius: 14px !important;
 }
 
-footer.px-lg-2,
-footer {
-  width: 100% !important;
-  max-width: 960px !important;
-  margin: 0 auto !important;
-  padding: 1.5rem 1rem 4.5rem !important;
-  background: transparent !important;
-  border-top: none !important;
-  text-align: center !important;
+@media (max-width: 768px) {
+  .post-navigation,
+  nav.post-navigation,
+  .pagination.post-navigation {
+    grid-template-columns: 1fr !important;
+  }
 }
 
-footer > div,
-footer .d-flex {
+/* 3. 저작권 표시글(footer) 중앙 정렬 */
+footer,
+footer.px-lg-2,
+#main-wrapper > footer {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  text-align: center !important;
+  max-width: 780px !important;
   width: 100% !important;
-  gap: 0.25rem !important;
+  margin: 0 auto !important;
+  padding: 1.25rem 1rem 4rem !important;
+  background: transparent !important;
+  border-top: none !important;
+  text-align: center !important;
+  float: none !important;
+  box-sizing: border-box !important;
 }
 
-footer p {
-  margin: 0 auto !important;
-  text-align: center !important;
+footer > div,
+footer .d-flex,
+footer .container,
+footer .row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.4rem 1.5rem !important;
   width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  text-align: center !important;
+}
+
+footer p,
+footer span {
+  margin: 0 !important;
+  text-align: center !important;
   color: #475569 !important;
 }
 
 html[data-mode='dark'] footer p,
+html[data-mode='dark'] footer span,
 html[data-mode='dark'] footer a {
   color: #cbd5e1 !important;
 }
@@ -1234,109 +1311,4 @@ html[data-mode='dark'] #archives ul li span.date {
     align-items: flex-start !important;
     gap: 0.45rem !important;
   }
-}
-
-/* =========================================================
-   관련된 글, 이전/다음 글, 저작권 표시글 페이지 중앙 정렬
-   ========================================================= */
-
-/* 1. 관련된 글 영역 중앙 정렬 */
-#related-posts,
-.related-posts,
-section.related-posts,
-[class*='related-post'] {
-  max-width: 780px !important;
-  width: 100% !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  float: none !important;
-  box-sizing: border-box !important;
-}
-
-#related-posts h2,
-#related-posts h3,
-.related-posts h2,
-.related-posts h3,
-section.related-posts h2,
-section.related-posts h3 {
-  text-align: center !important;
-}
-
-#related-posts .card-group,
-#related-posts .row,
-.related-posts .card-group,
-.related-posts .row,
-section.related-posts .row {
-  justify-content: center !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-
-/* 2. 이전 글 / 다음 글 영역 중앙 정렬 */
-.post-navigation,
-nav.post-navigation,
-.pagination.post-navigation {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: stretch !important;
-  gap: 1rem !important;
-  max-width: 780px !important;
-  width: 100% !important;
-  margin: 2.5rem auto !important;
-  padding: 0 !important;
-  float: none !important;
-  box-sizing: border-box !important;
-}
-
-.post-navigation > *,
-.post-navigation .btn,
-.post-navigation a {
-  flex: 1 1 0 !important;
-  max-width: 380px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-}
-
-/* 3. 하단 저작권 표시글 완전 중앙 정렬 */
-footer,
-footer.px-lg-2,
-#main-wrapper > footer {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  max-width: 960px !important;
-  margin: 0 auto !important;
-  padding: 1.5rem 1rem 4.5rem !important;
-  text-align: center !important;
-  float: none !important;
-  box-sizing: border-box !important;
-}
-
-footer > div,
-footer .d-flex,
-footer .container,
-footer .row {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 auto !important;
-  padding: 0 !important;
-  gap: 0.3rem !important;
-  text-align: center !important;
-}
-
-footer p,
-footer span,
-footer div {
-  text-align: center !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
 }
