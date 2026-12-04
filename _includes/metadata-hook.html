@@ -480,11 +480,16 @@
 
     function initAll() {
       const data = getSiteData();
-      buildTopNavbar(data);
-      buildNotionToc();
-      if (document.getElementById("black-cat-pet")) return;
-
       const isPostPage = window.location.pathname.includes("/posts/") || !!document.querySelector(".post-content");
+
+      buildTopNavbar(data);
+
+      // 게시글 페이지에서만 ON THIS PAGE 목차 생성
+      if (isPostPage) {
+        buildNotionToc();
+      }
+
+      if (document.getElementById("black-cat-pet")) return;
 
       const shortMessages = isPostPage
         ? ["meow... 🔍", "캣휠 굴리는 중! 🎡", "캣타워 해먹 푹신하다옹 💤", "trace & verify! 🐾", "야옹 🐈‍⬛"]
