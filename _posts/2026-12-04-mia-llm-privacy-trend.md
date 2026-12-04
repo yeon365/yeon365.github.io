@@ -1,5 +1,5 @@
 ---
-title: "[논문 트렌드 분석] AI 모델 프라이버시와 Membership Inference Attack(MIA) 연구 동향"
+title: "AI 모델 프라이버시와 Membership Inference Attack(MIA) 연구 동향"
 date: 2026-12-04 17:41:00 +0900
 categories: [논문/컨퍼런스]
 tags: [paper-review, mia, membership-inference, llm-privacy, usenix-security, ieee-sp]
