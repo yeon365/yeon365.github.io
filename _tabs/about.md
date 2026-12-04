@@ -4,17 +4,17 @@ icon: fas fa-info-circle
 order: 4
 ---
 
-> **"조용히 관찰하고, 본질이 보일 때까지 끝까지 파고듭니다."** 🐈‍⬛
+**0xYeon Desk — 연구와 실험의 로그** 🐈‍⬛
 
-보이지 않는 시스템의 구조와 데이터의 미세한 흔적을 추적하는 보안 연구자 **박수연**입니다.  
-겉으로 드러난 현상 너머의 동작 원리를 분석하고, 직접 코드로 구현하며 검증하는 과정을 기록합니다.
+AI 보안과 시스템·디지털 포렌식을 탐구합니다.  
+리버싱과 포렌식을 공부하며 생성형 AI 미디어 진위 판별(AIGC Detection) 및 모델 보안 연구를 함께 진행하고 있고 보안 기술 분석부터 CTF 문제 풀이·출제 기록, 논문 리뷰, 직접 구현한 프로젝트까지 학습과 연구의 과정을 기록합니다.
 
 ---
 
 ### 🔍 Focus Areas
-* **AI Security & Forensics:** 생성형 AI 미디어 진위 판별(AIGC Detection) 및 모델 무결성·견고성 분석
-* **System & Binary Security:** 리버스 엔지니어링, 바이너리 분석, 악성코드 난독화 해제
-* **Digital Forensics & Crypto:** 시스템 아티팩트 추적 및 암호 프로토콜 취약점 검증
+- **AI Security & AIGC:** 생성형 미디어 진위 판별(AIGC Detection) 및 모델 보안 연구
+- **Digital Forensics:** 시스템·데이터 잔흔과 아티팩트 추적
+- **Reversing & Dev:** 리버스 엔지니어링, CTF 기록 및 보안·개발 구현
 
 ---
 
@@ -31,3 +31,4 @@ order: 4
 ### 🔗 Links
 * **GitHub:** [github.com/yeon365](https://github.com/yeon365)
 * **Velog:** [velog.io/@swyk3650](https://velog.io/@swyk3650/posts)
+* **Email:** swyk3650@gmail.com
