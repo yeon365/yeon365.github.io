@@ -1347,3 +1347,95 @@ footer div {
   content: none !important;
   display: none !important;
 }
+
+/* =========================================================
+   본문 표(Table) 라이트/다크 모드 가독성 보정
+   ========================================================= */
+.content table,
+.post-content table,
+main table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border: 1.5px solid #cbd5e1 !important;
+  margin: 1.5rem 0;
+}
+
+.content table thead th,
+.post-content table thead th,
+main table thead th {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  font-weight: 700;
+  padding: 0.65rem 0.85rem;
+}
+
+.content table tbody tr:nth-child(odd),
+.post-content table tbody tr:nth-child(odd),
+main table tbody tr:nth-child(odd) {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+.content table tbody tr:nth-child(even),
+.post-content table tbody tr:nth-child(even),
+main table tbody tr:nth-child(even) {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+.content table td,
+.content table th,
+.post-content table td,
+.post-content table th,
+main table td,
+main table th {
+  background-color: inherit !important;
+  color: inherit !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 0.6rem 0.8rem;
+}
+
+/* 다크 모드 표 */
+html[data-mode='dark'] .content table,
+html[data-mode='dark'] .post-content table,
+html[data-mode='dark'] main table {
+  background-color: #111827 !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+html[data-mode='dark'] .content table thead th,
+html[data-mode='dark'] .post-content table thead th,
+html[data-mode='dark'] main table thead th {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+  border-color: #334155 !important;
+}
+
+html[data-mode='dark'] .content table tbody tr:nth-child(odd),
+html[data-mode='dark'] .post-content table tbody tr:nth-child(odd),
+html[data-mode='dark'] main table tbody tr:nth-child(odd) {
+  background-color: #111827 !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-mode='dark'] .content table tbody tr:nth-child(even),
+html[data-mode='dark'] .post-content table tbody tr:nth-child(even),
+html[data-mode='dark'] main table tbody tr:nth-child(even) {
+  background-color: #172033 !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-mode='dark'] .content table td,
+html[data-mode='dark'] .content table th,
+html[data-mode='dark'] .post-content table td,
+html[data-mode='dark'] .post-content table th,
+html[data-mode='dark'] main table td,
+html[data-mode='dark'] main table th {
+  background-color: inherit !important;
+  color: inherit !important;
+  border-color: #334155 !important;
+}
