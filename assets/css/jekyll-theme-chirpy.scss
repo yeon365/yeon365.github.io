@@ -1071,11 +1071,11 @@ html[data-mode='dark'] #page-tag ul li time {
 }
 
 /* =========================================================
-   아카이브(#archives) 🐾 위치 정리 및 날짜(월일) 스타일
+   아카이브(#archives) 🐾 타임라인 연결 & 날짜(월일) 정렬
    ========================================================= */
 #archives {
   margin-top: 1.5rem !important;
-  padding-left: 2.2rem !important;
+  padding-left: 2.35rem !important;
   max-width: 100% !important;
   overflow: visible !important;
   box-sizing: border-box !important;
@@ -1097,7 +1097,7 @@ html[data-mode='dark'] #page-tag ul li time {
   border-radius: 999px !important;
   margin-top: 1.25rem !important;
   margin-bottom: 1rem !important;
-  margin-left: -2.2rem !important;
+  margin-left: -2.35rem !important;
   min-width: fit-content !important;
   white-space: nowrap !important;
 }
@@ -1110,20 +1110,21 @@ html[data-mode='dark'] #archives .year {
 }
 
 #archives ul {
+  position: relative !important;
   list-style: none !important;
-  padding-left: 1.75rem !important;
-  margin-left: 0.45rem !important;
-  border-left: 2px solid rgba(0, 71, 171, 0.32) !important;
+  padding-left: 1.65rem !important;
+  margin-left: 0.55rem !important;
+  border-left: 2.5px solid rgba(0, 71, 171, 0.4) !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 0.95rem !important;
+  gap: 1rem !important;
   max-width: 100% !important;
   overflow: visible !important;
   box-sizing: border-box !important;
 }
 
 html[data-mode='dark'] #archives ul {
-  border-left-color: rgba(56, 189, 248, 0.38) !important;
+  border-left-color: rgba(56, 189, 248, 0.45) !important;
 }
 
 #archives ul li {
@@ -1150,19 +1151,19 @@ html[data-mode='dark'] #archives ul li {
   box-shadow: 4px 4px 0px #1d4ed8 !important;
 }
 
-/* 타임라인 세로선 위에 🐾 뱃지가 깔끔하게 자리 잡도록 위치 조정 */
+/* 세로선 정중앙에 깔끔하게 올라오는 🐾 마커 */
 #archives ul li::before {
   content: '🐾' !important;
   position: absolute !important;
   left: -2.42rem !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
-  width: 24px !important;
-  height: 24px !important;
+  width: 22px !important;
+  height: 22px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  font-size: 0.85rem !important;
+  font-size: 0.8rem !important;
   line-height: 1 !important;
   background: var(--main-bg) !important;
   border-radius: 50% !important;
@@ -1178,14 +1179,14 @@ html[data-mode='dark'] #archives ul li:hover {
   box-shadow: 7px 7px 0px #38bdf8 !important;
 }
 
-/* 날짜 span들을 한 덩어리처럼 붙여서 월일(1204) 느낌으로 표시 */
+/* 날짜 span들을 한 덩어리 배지처럼 딱 붙이기 */
 #archives ul li span.date {
   display: inline-flex !important;
   align-items: center !important;
   font-family: 'Fira Code', monospace !important;
-  font-size: 0.82rem !important;
+  font-size: 0.8rem !important;
   font-weight: 700 !important;
-  letter-spacing: 0.03em !important;
+  letter-spacing: 0.02em !important;
   line-height: 1.25 !important;
   color: #0047ab !important;
   background: rgba(0, 71, 171, 0.1) !important;
@@ -1198,19 +1199,18 @@ html[data-mode='dark'] #archives ul li:hover {
 #archives ul li span.date:first-of-type {
   border-radius: 6px 0 0 6px !important;
   padding-left: 8px !important;
-  margin-right: 0 !important;
 }
 
 #archives ul li span.date:last-of-type {
   border-radius: 0 6px 6px 0 !important;
   padding-right: 8px !important;
-  margin-right: 0.85rem !important;
+  margin-right: 0.75rem !important;
 }
 
 #archives ul li span.date:only-of-type {
   border-radius: 6px !important;
   padding: 4px 8px !important;
-  margin-right: 0.85rem !important;
+  margin-right: 0.75rem !important;
 }
 
 html[data-mode='dark'] #archives ul li span.date {
@@ -1219,7 +1219,7 @@ html[data-mode='dark'] #archives ul li span.date {
 }
 
 #archives ul li a {
-  flex: 1 1 240px !important;
+  flex: 0 1 auto !important;
   min-width: 0 !important;
   font-weight: 800 !important;
   font-size: 1rem !important;
@@ -1237,16 +1237,16 @@ html[data-mode='dark'] #archives ul li span.date {
 
 @media (max-width: 640px) {
   #archives {
-    padding-left: 1.75rem !important;
+    padding-left: 1.85rem !important;
   }
   #archives .year {
-    margin-left: -1.75rem !important;
+    margin-left: -1.85rem !important;
   }
   #archives ul {
     padding-left: 1.25rem !important;
   }
   #archives ul li::before {
-    left: -1.92rem !important;
+    left: -1.96rem !important;
   }
   #archives ul li {
     align-items: flex-start !important;
