@@ -1237,106 +1237,40 @@ html[data-mode='dark'] #archives ul li span.date {
 }
 
 /* =========================================================
-   관련된 글, 이전/다음 글, 저작권 표시글 페이지 중앙 정렬
+   관련된 글 · 이전/다음 글 · 푸터 위치 이동 전용 (표기 유지)
    ========================================================= */
-
-/* 1. 관련된 글 영역 중앙 정렬 */
-#related-posts,
-.related-posts,
-section.related-posts,
-[class*='related-post'] {
-  max-width: 780px !important;
-  width: 100% !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  float: none !important;
-  box-sizing: border-box !important;
+:root {
+  /* 오른쪽으로 이동할 픽셀 값 (원하는 만큼 조절: 예 40px, 60px, 80px) */
+  --tracer-move-x: 56px;
 }
 
-#related-posts h2,
-#related-posts h3,
-.related-posts h2,
-.related-posts h3,
-section.related-posts h2,
-section.related-posts h3 {
-  text-align: center !important;
+@media (min-width: 1121px) {
+  #related-posts,
+  .related-posts,
+  section.related-posts,
+  [class*='related-post'],
+  .post-navigation,
+  nav.post-navigation,
+  .pagination.post-navigation,
+  footer,
+  footer.px-lg-2,
+  #main-wrapper > footer {
+    transform: translateX(var(--tracer-move-x)) !important;
+  }
 }
 
-#related-posts .card-group,
-#related-posts .row,
-.related-posts .card-group,
-.related-posts .row,
-section.related-posts .row {
-  justify-content: center !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-
-/* 2. 이전 글 / 다음 글 영역 중앙 정렬 */
-.post-navigation,
-nav.post-navigation,
-.pagination.post-navigation {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: stretch !important;
-  gap: 1rem !important;
-  max-width: 780px !important;
-  width: 100% !important;
-  margin: 2.5rem auto !important;
-  padding: 0 !important;
-  float: none !important;
-  box-sizing: border-box !important;
-}
-
-.post-navigation > *,
-.post-navigation .btn,
-.post-navigation a {
-  flex: 1 1 0 !important;
-  max-width: 380px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-}
-
-/* 3. 하단 저작권 표시글 완전 중앙 정렬 */
-footer,
-footer.px-lg-2,
-#main-wrapper > footer {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  max-width: 960px !important;
-  margin: 0 auto !important;
-  padding: 1.5rem 1rem 4.5rem !important;
-  text-align: center !important;
-  float: none !important;
-  box-sizing: border-box !important;
-}
-
-footer > div,
-footer .d-flex,
-footer .container,
-footer .row {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 auto !important;
-  padding: 0 !important;
-  gap: 0.3rem !important;
-  text-align: center !important;
-}
-
-footer p,
-footer span,
-footer div {
-  text-align: center !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+/* 화면이 좁아질 때는 우측 목차/고양이 영역과 안 겹치게 원위치 */
+@media (max-width: 1120px) {
+  #related-posts,
+  .related-posts,
+  section.related-posts,
+  [class*='related-post'],
+  .post-navigation,
+  nav.post-navigation,
+  .pagination.post-navigation,
+  footer,
+  footer.px-lg-2,
+  #main-wrapper > footer {
+    transform: none !important;
+  }
 }
