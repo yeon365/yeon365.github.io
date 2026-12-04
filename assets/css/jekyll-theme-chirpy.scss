@@ -1347,16 +1347,3 @@ footer div {
   content: none !important;
   display: none !important;
 }
-
-/* =========================================================
-   전체 카테고리 및 하위 카테고리 페이지에서 목차 숨김
-   게시글 페이지에서는 목차 유지
-   ========================================================= */
-
-/* 전체 카테고리 페이지 */
-body:has(#categories) #tracer-notion-toc,
-
-/* 개별 카테고리 페이지 */
-body:has(#page-category) #tracer-notion-toc {
-  display: none !important;
-}
