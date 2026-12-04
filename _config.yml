@@ -10,10 +10,10 @@ lang: ko-KR
 timezone: Asia/Seoul
 
 # jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
-title: Trace & Verify
-tagline: Tracing System Artifacts & Verifying AI Integrity
+title: yeon365
+tagline: AI Security · Dev Archive
 description: >-
-  AI Security, Reverse Engineering, and Digital Forensics Research Archive.
+  AI Security, Digital Forensics, and AIGC Research Archive.
 
 # Fill in the protocol & hostname for your site.
 url: "https://yeon365.github.io"
