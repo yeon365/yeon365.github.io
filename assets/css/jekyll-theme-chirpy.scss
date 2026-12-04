@@ -920,3 +920,144 @@ html[data-mode='dark'] .tnt-link.active {
   border-left-color: #38bdf8;
   background: rgba(56, 189, 248, 0.14);
 }
+
+/* =========================================================
+   검색 결과 & 태그 상세 페이지 UI 개선
+   ========================================================= */
+
+/* 1. 검색 결과 카드형 개선 */
+#search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.search-result-item,
+#search-results > article,
+#search-results > div.post-preview {
+  padding: 1.15rem 1.35rem !important;
+  border-radius: 14px !important;
+  border: 2px solid #0f172a !important;
+  background: #ffffff !important;
+  box-shadow: 4px 4px 0px #0047ab !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+html[data-mode='dark'] .search-result-item,
+html[data-mode='dark'] #search-results > article,
+html[data-mode='dark'] #search-results > div.post-preview {
+  border-color: #38bdf8 !important;
+  background: #111827 !important;
+  box-shadow: 4px 4px 0px #1d4ed8 !important;
+}
+
+.search-result-item:hover,
+#search-results > article:hover,
+#search-results > div.post-preview:hover {
+  transform: translate(-2px, -3px) !important;
+  box-shadow: 7px 7px 0px #0047ab !important;
+}
+
+html[data-mode='dark'] .search-result-item:hover,
+html[data-mode='dark'] #search-results > article:hover,
+html[data-mode='dark'] #search-results > div.post-preview:hover {
+  box-shadow: 7px 7px 0px #38bdf8 !important;
+}
+
+#search-results h1,
+#search-results h2,
+#search-results h3,
+#search-results .title,
+.search-result-item a[href*='/posts/'] {
+  font-size: 1.08rem !important;
+  font-weight: 800 !important;
+  color: var(--heading-color) !important;
+  text-decoration: none !important;
+}
+
+#search-results p {
+  font-size: 0.88rem !important;
+  line-height: 1.55 !important;
+  color: var(--text-muted-color) !important;
+  margin-top: 0.45rem !important;
+  margin-bottom: 0 !important;
+}
+
+/* 2. 태그 상세 페이지(#page-tag) 게시물 목록 카드화 */
+#page-tag ul {
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin-top: 1.5rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.85rem !important;
+}
+
+#page-tag ul li {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1rem !important;
+  padding: 1rem 1.25rem !important;
+  border-radius: 14px !important;
+  border: 2px solid #0f172a !important;
+  background: #ffffff !important;
+  box-shadow: 4px 4px 0px #0047ab !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+html[data-mode='dark'] #page-tag ul li {
+  border-color: #38bdf8 !important;
+  background: #111827 !important;
+  box-shadow: 4px 4px 0px #1d4ed8 !important;
+}
+
+#page-tag ul li:hover {
+  transform: translate(-2px, -3px) !important;
+  box-shadow: 7px 7px 0px #0047ab !important;
+}
+
+html[data-mode='dark'] #page-tag ul li:hover {
+  box-shadow: 7px 7px 0px #38bdf8 !important;
+}
+
+#page-tag ul li a {
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+  color: var(--heading-color) !important;
+  text-decoration: none !important;
+  flex: 1 1 auto !important;
+}
+
+#page-tag ul li a:hover {
+  color: var(--link-color) !important;
+}
+
+#page-tag ul li em,
+#page-tag ul li span.date,
+#page-tag ul li time {
+  font-family: 'Fira Code', monospace !important;
+  font-size: 0.78rem !important;
+  font-style: normal !important;
+  padding: 3px 9px !important;
+  border-radius: 999px !important;
+  background: rgba(0, 71, 171, 0.1) !important;
+  color: #0047ab !important;
+  white-space: nowrap !important;
+}
+
+html[data-mode='dark'] #page-tag ul li em,
+html[data-mode='dark'] #page-tag ul li span.date,
+html[data-mode='dark'] #page-tag ul li time {
+  background: rgba(56, 189, 248, 0.16) !important;
+  color: #38bdf8 !important;
+}
+
+@media (max-width: 640px) {
+  #page-tag ul li {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.45rem !important;
+  }
+}
