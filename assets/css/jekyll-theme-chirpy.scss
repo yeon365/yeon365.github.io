@@ -1237,54 +1237,134 @@ html[data-mode='dark'] #archives ul li span.date {
 }
 
 /* =========================================================
-   관련된 글, 이전/다음 글, 저작권 표시글 오른쪽 이동
+   관련된 글 · 이전/다음 글 · 저작권 표시글 중앙 정렬
    ========================================================= */
-:root {
-  --tracer-right-shift: 48px; /* 오른쪽으로 밀 정도 (원하는 px로 조절 가능) */
+
+/* 1. 관련된 글 영역 */
+#related-posts,
+.related-posts,
+section.related-posts,
+[class*='related-post'] {
+  position: static !important;
+  left: auto !important;
+  max-width: 780px !important;
+  width: 100% !important;
+  margin: 2.5rem auto 1.5rem !important;
+  float: none !important;
+  box-sizing: border-box !important;
 }
 
-@media (min-width: 1121px) {
-  #related-posts,
-  .related-posts,
-  section.related-posts,
-  [class*='related-post'],
-  .post-navigation,
-  nav.post-navigation,
-  .pagination.post-navigation,
-  footer,
-  footer.px-lg-2,
-  #main-wrapper > footer {
-    position: relative !important;
-    left: var(--tracer-right-shift) !important;
-    max-width: calc(780px - var(--tracer-right-shift)) !important;
-  }
+#related-posts h2,
+#related-posts h3,
+.related-posts h2,
+.related-posts h3,
+section.related-posts h2,
+section.related-posts h3 {
+  text-align: center !important;
+  margin-bottom: 1rem !important;
+}
 
-  footer,
-  footer.px-lg-2,
-  #main-wrapper > footer {
-    max-width: calc(960px - var(--tracer-right-shift)) !important;
+#related-posts .card-group,
+#related-posts .row,
+.related-posts .card-group,
+.related-posts .row,
+section.related-posts .row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1rem !important;
+  margin: 0 auto !important;
+  justify-content: center !important;
+}
+
+@media (max-width: 768px) {
+  #related-posts .card-group,
+  #related-posts .row,
+  .related-posts .card-group,
+  .related-posts .row,
+  section.related-posts .row {
+    grid-template-columns: 1fr !important;
   }
 }
 
-/* 1120px 이하 화면에서는 우측 목차/고양이 영역과 겹치지 않게 중앙 유지 */
-@media (max-width: 1120px) {
-  #related-posts,
-  .related-posts,
-  section.related-posts,
-  [class*='related-post'],
+/* 2. 이전 글 / 다음 글 영역 */
+.post-navigation,
+nav.post-navigation,
+.pagination.post-navigation {
+  position: static !important;
+  left: auto !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1rem !important;
+  max-width: 780px !important;
+  width: 100% !important;
+  margin: 1.5rem auto 2rem !important;
+  padding: 0 !important;
+  float: none !important;
+  box-sizing: border-box !important;
+}
+
+.post-navigation > *,
+.post-navigation .btn,
+.post-navigation a {
+  width: 100% !important;
+  max-width: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  margin: 0 !important;
+  border-radius: 14px !important;
+}
+
+@media (max-width: 768px) {
   .post-navigation,
   nav.post-navigation,
-  .pagination.post-navigation,
-  footer,
-  footer.px-lg-2,
-  #main-wrapper > footer {
-    left: 0 !important;
-    max-width: 780px !important;
+  .pagination.post-navigation {
+    grid-template-columns: 1fr !important;
   }
+}
 
-  footer,
-  footer.px-lg-2,
-  #main-wrapper > footer {
-    max-width: 960px !important;
-  }
+/* 3. 하단 저작권 표시글 (모눈종이 배경 + 중앙 정렬) */
+footer,
+footer.px-lg-2,
+#main-wrapper > footer {
+  position: static !important;
+  left: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  max-width: 780px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 1.25rem 1rem 4.5rem !important;
+  background: transparent !important;
+  border-top: none !important;
+  text-align: center !important;
+  float: none !important;
+  box-sizing: border-box !important;
+}
+
+footer > div,
+footer .d-flex,
+footer .container,
+footer .row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.35rem 1.25rem !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  text-align: center !important;
+}
+
+footer p,
+footer span,
+footer div {
+  margin: 0 !important;
+  text-align: center !important;
 }
