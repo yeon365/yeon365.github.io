@@ -1071,7 +1071,7 @@ html[data-mode='dark'] #page-tag ul li time {
 }
 
 /* =========================================================
-   아카이브(#archives) 🐾 타임라인 연결 & 날짜(월일) 정렬
+   아카이브(#archives) 3번안 — 깔끔한 카드 + 날짜 배지 정렬
    ========================================================= */
 #archives {
   margin-top: 1.5rem !important;
@@ -1114,7 +1114,7 @@ html[data-mode='dark'] #archives .year {
   list-style: none !important;
   padding-left: 1.65rem !important;
   margin-left: 0.55rem !important;
-  border-left: 2.5px solid rgba(0, 71, 171, 0.4) !important;
+  border-left: 2px solid rgba(0, 71, 171, 0.35) !important;
   display: flex !important;
   flex-direction: column !important;
   gap: 1rem !important;
@@ -1124,15 +1124,16 @@ html[data-mode='dark'] #archives .year {
 }
 
 html[data-mode='dark'] #archives ul {
-  border-left-color: rgba(56, 189, 248, 0.45) !important;
+  border-left-color: rgba(56, 189, 248, 0.4) !important;
 }
 
 #archives ul li {
   position: relative !important;
   display: flex !important;
   align-items: center !important;
+  justify-content: space-between !important;
   flex-wrap: wrap !important;
-  gap: 0 !important;
+  gap: 0.6rem 1rem !important;
   padding: 1rem 1.25rem !important;
   border-radius: 14px !important;
   border: 2px solid #0f172a !important;
@@ -1151,7 +1152,7 @@ html[data-mode='dark'] #archives ul li {
   box-shadow: 4px 4px 0px #1d4ed8 !important;
 }
 
-/* 세로선 정중앙에 깔끔하게 올라오는 🐾 마커 */
+/* 타임라인 세로선 위에 🐾 마커 배치 */
 #archives ul li::before {
   content: '🐾' !important;
   position: absolute !important;
@@ -1179,47 +1180,8 @@ html[data-mode='dark'] #archives ul li:hover {
   box-shadow: 7px 7px 0px #38bdf8 !important;
 }
 
-/* 날짜 span들을 한 덩어리 배지처럼 딱 붙이기 */
-#archives ul li span.date {
-  display: inline-flex !important;
-  align-items: center !important;
-  font-family: 'Fira Code', monospace !important;
-  font-size: 0.8rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.02em !important;
-  line-height: 1.25 !important;
-  color: #0047ab !important;
-  background: rgba(0, 71, 171, 0.1) !important;
-  padding: 4px 5px !important;
-  white-space: nowrap !important;
-  flex-shrink: 0 !important;
-  min-width: fit-content !important;
-}
-
-#archives ul li span.date:first-of-type {
-  border-radius: 6px 0 0 6px !important;
-  padding-left: 8px !important;
-}
-
-#archives ul li span.date:last-of-type {
-  border-radius: 0 6px 6px 0 !important;
-  padding-right: 8px !important;
-  margin-right: 0.75rem !important;
-}
-
-#archives ul li span.date:only-of-type {
-  border-radius: 6px !important;
-  padding: 4px 8px !important;
-  margin-right: 0.75rem !important;
-}
-
-html[data-mode='dark'] #archives ul li span.date {
-  color: #38bdf8 !important;
-  background: rgba(56, 189, 248, 0.16) !important;
-}
-
 #archives ul li a {
-  flex: 0 1 auto !important;
+  flex: 1 1 280px !important;
   min-width: 0 !important;
   font-weight: 800 !important;
   font-size: 1rem !important;
@@ -1233,6 +1195,28 @@ html[data-mode='dark'] #archives ul li span.date {
 
 #archives ul li a:hover {
   color: var(--link-color) !important;
+}
+
+/* 날짜 배지(3번안: 제목 옆/오른쪽 메타 칩으로 깔끔 분리) */
+#archives ul li span.date {
+  display: inline-flex !important;
+  align-items: center !important;
+  font-family: 'Fira Code', monospace !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: #0047ab !important;
+  background: rgba(0, 71, 171, 0.1) !important;
+  padding: 4px 9px !important;
+  border-radius: 8px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  min-width: fit-content !important;
+}
+
+html[data-mode='dark'] #archives ul li span.date {
+  color: #38bdf8 !important;
+  background: rgba(56, 189, 248, 0.16) !important;
 }
 
 @media (max-width: 640px) {
@@ -1249,10 +1233,8 @@ html[data-mode='dark'] #archives ul li span.date {
     left: -1.96rem !important;
   }
   #archives ul li {
+    flex-direction: column !important;
     align-items: flex-start !important;
-  }
-  #archives ul li span.date:last-of-type,
-  #archives ul li span.date:only-of-type {
-    margin-bottom: 0.45rem !important;
+    gap: 0.45rem !important;
   }
 }
