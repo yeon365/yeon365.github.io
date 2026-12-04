@@ -1116,10 +1116,14 @@ html[data-mode='dark'] .search-result-item:hover {
   box-shadow: 7px 7px 0px #38bdf8 !important;
 }
 
-/* 2. 아카이브(#archives) 꾸미기: 연도 배지 + 타임라인 라인 + 카드형 글 목록 */
+/* =========================================================
+   아카이브(#archives) 글자 잘림 방지 및 카드 스타일
+   ========================================================= */
 #archives {
   margin-top: 1.5rem !important;
   padding-left: 0.25rem !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
 }
 
 #archives .year {
@@ -1127,7 +1131,7 @@ html[data-mode='dark'] .search-result-item:hover {
   align-items: center !important;
   gap: 8px !important;
   font-family: 'Fira Code', monospace !important;
-  font-size: 1.1rem !important;
+  font-size: 1.05rem !important;
   font-weight: 800 !important;
   color: #ffffff !important;
   background: #0047ab !important;
@@ -1154,6 +1158,8 @@ html[data-mode='dark'] #archives .year {
   display: flex !important;
   flex-direction: column !important;
   gap: 0.85rem !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
 }
 
 html[data-mode='dark'] #archives ul {
@@ -1164,12 +1170,16 @@ html[data-mode='dark'] #archives ul {
   position: relative !important;
   display: flex !important;
   align-items: center !important;
-  gap: 0.9rem !important;
+  flex-wrap: wrap !important;
+  gap: 0.55rem 0.85rem !important;
   padding: 0.95rem 1.25rem !important;
   border-radius: 14px !important;
   border: 2px solid #0f172a !important;
   background: #ffffff !important;
   box-shadow: 4px 4px 0px #0047ab !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
@@ -1202,6 +1212,7 @@ html[data-mode='dark'] #archives ul li:hover {
 
 #archives ul li .date,
 #archives ul li span.dash {
+  flex-shrink: 0 !important;
   font-family: 'Fira Code', monospace !important;
   font-size: 0.8rem !important;
   font-weight: 700 !important;
@@ -1219,11 +1230,16 @@ html[data-mode='dark'] #archives ul li span.dash {
 }
 
 #archives ul li a {
+  flex: 1 1 240px !important;
+  min-width: 0 !important;
   font-weight: 800 !important;
   font-size: 1rem !important;
+  line-height: 1.45 !important;
   color: var(--heading-color) !important;
   text-decoration: none !important;
-  flex: 1 1 auto !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
 }
 
 #archives ul li a:hover {
