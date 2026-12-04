@@ -1109,7 +1109,6 @@ html[data-mode='dark'] #archives .year {
   box-shadow: 0 0 14px rgba(56, 189, 248, 0.35) !important;
 }
 
-/* 세로선 기준점을 명확히 고정 */
 #archives ul {
   position: relative !important;
   list-style: none !important;
@@ -1152,7 +1151,6 @@ html[data-mode='dark'] #archives ul li {
   box-shadow: 4px 4px 0px #1d4ed8 !important;
 }
 
-/* ul의 왼쪽 border-left(-1.75rem) 정중앙에 🐾 배치 */
 #archives ul li::before {
   content: '🐾' !important;
   position: absolute !important;
@@ -1180,7 +1178,6 @@ html[data-mode='dark'] #archives ul li:hover {
   box-shadow: 7px 7px 0px #38bdf8 !important;
 }
 
-/* 월일(1204) 날짜 배지 */
 #archives ul li span.date {
   display: inline-flex !important;
   align-items: center !important;
