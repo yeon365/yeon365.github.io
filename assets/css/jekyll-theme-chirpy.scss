@@ -60,7 +60,7 @@ body {
 
 #main-wrapper {
   margin-left: 0 !important;
-  padding-top: 66px !important;
+  padding-top: 84px !important;
   width: 100% !important;
   background: transparent !important;
 }
@@ -207,43 +207,30 @@ html[data-mode='light'] .tn-link:hover {
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
 }
 
-.tn-dd-group {
-  padding: 7px 16px;
-  border-bottom: 1px solid rgba(56, 189, 248, 0.15);
-}
-
-.tn-dd-group:last-child {
-  border-bottom: none;
-}
-
-.tn-dd-main {
-  display: block;
-  color: #38bdf8 !important;
-  font-weight: 700;
-  font-size: 0.9rem;
-  text-decoration: none !important;
-}
-
-.tn-dd-main:hover {
-  text-decoration: underline !important;
-}
-
-.tn-dd-subs {
-  margin-top: 4px;
-  padding-left: 10px;
+.tn-dd-row {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.tn-dd-sub {
-  color: #e2e8f0 !important;
-  font-size: 0.8rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  color: #f1f5f9 !important;
+  font-size: 0.88rem;
+  font-weight: 600;
   text-decoration: none !important;
+  transition: background 0.15s, color 0.15s;
 }
 
-.tn-dd-sub:hover {
+.tn-dd-row:hover {
+  background: rgba(56, 189, 248, 0.16);
   color: #38bdf8 !important;
+}
+
+.tn-dd-cnt {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
 }
 
 .tn-actions {
@@ -372,7 +359,6 @@ html[data-mode='dark'] .tracer-hero-sub {
   box-shadow: 10px 11px 0px var(--orb-shadow);
 }
 
-/* 우측 상단 발바닥 젤리 배지 */
 .orb-paw-badge {
   position: absolute;
   top: 6px;
@@ -458,264 +444,7 @@ html[data-mode='dark'] .orb-count {
   color: #94a3b8 !important;
 }
 
-/* 5. 하단 푸터: 투명 모눈종이 배경 + 가운데 정렬 */
-footer {
-  background: transparent !important;
-  border-top: none !important;
-  padding-bottom: 4.5rem !important;
-  text-align: center !important;
-}
-
-footer > div {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 0.3rem !important;
-  text-align: center !important;
-  width: 100% !important;
-}
-
-footer p {
-  margin: 0 auto !important;
-  text-align: center !important;
-  color: #475569 !important;
-}
-
-html[data-mode='dark'] footer p,
-html[data-mode='dark'] footer a {
-  color: #cbd5e1 !important;
-}
-
-/* 6. 맨 아래 집사 책상(바닥 트랙) 라인 */
-body::after {
-  content: '';
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 15px;
-  background: linear-gradient(90deg, #0047ab, #38bdf8, #0047ab);
-  border-top: 2px solid #0f172a;
-  z-index: 99980;
-  pointer-events: none;
-}
-
-/* =========================================================
-   카테고리 페이지 헤더 & 소개 노트 박스
-   ========================================================= */
-.tracer-cat-header {
-  margin-bottom: 2rem;
-}
-
-.tracer-cat-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 1.85rem;
-  margin-bottom: 1rem;
-}
-
-.tracer-cat-paw {
-  color: #0047ab;
-  font-size: 1.45rem;
-}
-
-html[data-mode='dark'] .tracer-cat-paw {
-  color: #38bdf8;
-}
-
-.tracer-cat-badge {
-  font-family: 'Fira Code', monospace;
-  font-size: 0.9rem;
-  font-weight: 700;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: rgba(0, 71, 171, 0.12);
-  color: #0047ab;
-}
-
-html[data-mode='dark'] .tracer-cat-badge {
-  background: rgba(56, 189, 248, 0.18);
-  color: #38bdf8;
-}
-
-.tracer-cat-desc-box {
-  position: relative;
-  padding: 1.1rem 1.35rem;
-  border-radius: 14px;
-  border: 2px solid #0f172a;
-  background: #ffffff;
-  box-shadow: 5px 5px 0px #0047ab;
-}
-
-html[data-mode='dark'] .tracer-cat-desc-box {
-  border-color: #38bdf8;
-  background: #111827;
-  box-shadow: 5px 5px 0px #1d4ed8;
-}
-
-.tracer-cat-desc-box .desc-tag {
-  display: inline-block;
-  font-family: 'Fira Code', monospace;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #0047ab;
-  margin-bottom: 0.35rem;
-}
-
-html[data-mode='dark'] .tracer-cat-desc-box .desc-tag {
-  color: #38bdf8;
-}
-
-.tracer-cat-desc-box p {
-  margin: 0;
-  font-size: 0.96rem;
-  line-height: 1.6;
-  color: #1e293b;
-}
-
-html[data-mode='dark'] .tracer-cat-desc-box p {
-  color: #e2e8f0;
-}
-
-/* =========================================================
-   게시글 상단 여백 보정 + 이전/다음 글 & 저작권 푸터 중앙 정렬
-   ========================================================= */
-
-/* 상단 고정 바에 글 제목이 잘리지 않도록 여백 확보 */
-#main-wrapper {
-  padding-top: 84px !important;
-}
-
-/* 이전 글 / 다음 글 박스 중앙 정렬 */
-.post-navigation {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: stretch !important;
-  gap: 1rem !important;
-  max-width: 760px !important;
-  margin: 2.5rem auto !important;
-  padding: 0 !important;
-}
-
-.post-navigation .btn {
-  flex: 1 1 0 !important;
-  max-width: 360px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  border-radius: 14px !important;
-}
-
-/* 하단 저작권 표시글 완전 중앙 정렬 */
-footer.px-lg-2,
-footer {
-  width: 100% !important;
-  max-width: 960px !important;
-  margin: 0 auto !important;
-  padding: 1.5rem 1rem 4.5rem !important;
-  background: transparent !important;
-  border-top: none !important;
-  text-align: center !important;
-}
-
-footer > div,
-footer .d-flex {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  width: 100% !important;
-  gap: 0.25rem !important;
-}
-
-footer p {
-  margin: 0 auto !important;
-  text-align: center !important;
-  width: 100% !important;
-}
-
-/* =========================================================
-   전역 폰트 통일 (홈, 카테고리, 태그, 아카이브, 정보, 본문 전체)
-   ========================================================= */
-:root {
-  --bs-body-font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif !important;
-  --bs-font-sans-serif: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif !important;
-}
-
-html,
-body,
-h1, h2, h3, h4, h5, h6,
-p, a, span, li, div, button, input, textarea,
-#main-wrapper,
-#tracer-navbar,
-.dynamic-title,
-#page-tag,
-#page-category,
-#archives,
-.content,
-.post-content,
-footer {
-  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif !important;
-}
-
-/* 코드 블록 및 모노스페이스 전용 요소만 Fira Code 유지 */
-code,
-pre,
-kbd,
-samp,
-.tracer-badge,
-.orb-stage,
-.orb-count,
-.tracer-cat-badge,
-.tracer-cat-desc-box .desc-tag,
-#black-cat-bubble {
-  font-family: 'Fira Code', monospace !important;
-}
-
-/* 태그, 아카이브, 정보 페이지 제목 스타일도 카테고리 페이지와 통일 */
-h1.dynamic-title {
-  font-weight: 800 !important;
-  font-size: 1.85rem !important;
-  letter-spacing: -0.02em !important;
-  color: var(--heading-color) !important;
-}
-
-/* =========================================================
-   홈 최근 글 섹션 + 카테고리 글 카드 + 심플 드롭다운
-   ========================================================= */
-.tn-dd-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 16px;
-  color: #f1f5f9 !important;
-  font-size: 0.88rem;
-  font-weight: 600;
-  text-decoration: none !important;
-  transition: background 0.15s, color 0.15s;
-}
-
-.tn-dd-row:hover {
-  background: rgba(56, 189, 248, 0.16);
-  color: #38bdf8 !important;
-}
-
-.tn-dd-cnt {
-  font-family: 'Fira Code', monospace;
-  font-size: 0.75rem;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.2);
-  color: #38bdf8;
-}
-
-/* 홈 화면 하단 최근 글 영역 */
+/* 5. 홈 최근 글 & 카테고리 카드 */
 .tracer-recent-section {
   max-width: 780px;
   margin: 0 auto 3.5rem;
@@ -762,7 +491,6 @@ html[data-mode='dark'] .tracer-more-link {
   color: #38bdf8 !important;
 }
 
-/* 공통 문서 카드 스타일 (홈 최근 글 & 카테고리 글 목록 공용) */
 .tracer-post-cards {
   display: flex;
   flex-direction: column;
@@ -897,6 +625,193 @@ html[data-mode='dark'] .tracer-empty-box {
   color: #94a3b8;
 }
 
+/* 6. 카테고리 헤더 & 포스트 네비게이션 & 푸터 */
+.tracer-cat-header {
+  margin-bottom: 2rem;
+}
+
+.tracer-cat-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.85rem;
+  margin-bottom: 1rem;
+}
+
+.tracer-cat-paw {
+  color: #0047ab;
+  font-size: 1.45rem;
+}
+
+html[data-mode='dark'] .tracer-cat-paw {
+  color: #38bdf8;
+}
+
+.tracer-cat-badge {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(0, 71, 171, 0.12);
+  color: #0047ab;
+}
+
+html[data-mode='dark'] .tracer-cat-badge {
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+}
+
+.tracer-cat-desc-box {
+  position: relative;
+  padding: 1.1rem 1.35rem;
+  border-radius: 14px;
+  border: 2px solid #0f172a;
+  background: #ffffff;
+  box-shadow: 5px 5px 0px #0047ab;
+}
+
+html[data-mode='dark'] .tracer-cat-desc-box {
+  border-color: #38bdf8;
+  background: #111827;
+  box-shadow: 5px 5px 0px #1d4ed8;
+}
+
+.tracer-cat-desc-box .desc-tag {
+  display: inline-block;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0047ab;
+  margin-bottom: 0.35rem;
+}
+
+html[data-mode='dark'] .tracer-cat-desc-box .desc-tag {
+  color: #38bdf8;
+}
+
+.tracer-cat-desc-box p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: #1e293b;
+}
+
+html[data-mode='dark'] .tracer-cat-desc-box p {
+  color: #e2e8f0;
+}
+
+.post-navigation {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  gap: 1rem !important;
+  max-width: 760px !important;
+  margin: 2.5rem auto !important;
+  padding: 0 !important;
+}
+
+.post-navigation .btn {
+  flex: 1 1 0 !important;
+  max-width: 360px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  border-radius: 14px !important;
+}
+
+footer.px-lg-2,
+footer {
+  width: 100% !important;
+  max-width: 960px !important;
+  margin: 0 auto !important;
+  padding: 1.5rem 1rem 4.5rem !important;
+  background: transparent !important;
+  border-top: none !important;
+  text-align: center !important;
+}
+
+footer > div,
+footer .d-flex {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+  gap: 0.25rem !important;
+}
+
+footer p {
+  margin: 0 auto !important;
+  text-align: center !important;
+  width: 100% !important;
+  color: #475569 !important;
+}
+
+html[data-mode='dark'] footer p,
+html[data-mode='dark'] footer a {
+  color: #cbd5e1 !important;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 15px;
+  background: linear-gradient(90deg, #0047ab, #38bdf8, #0047ab);
+  border-top: 2px solid #0f172a;
+  z-index: 99980;
+  pointer-events: none;
+}
+
+/* 7. 전역 폰트 */
+:root {
+  --bs-body-font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif !important;
+  --bs-font-sans-serif: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif !important;
+}
+
+html,
+body,
+h1, h2, h3, h4, h5, h6,
+p, a, span, li, div, button, input, textarea,
+#main-wrapper,
+#tracer-navbar,
+.dynamic-title,
+#page-tag,
+#page-category,
+#archives,
+.content,
+.post-content,
+footer {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif !important;
+}
+
+code,
+pre,
+kbd,
+samp,
+.tracer-badge,
+.orb-stage,
+.orb-count,
+.tracer-cat-badge,
+.tracer-cat-desc-box .desc-tag,
+#black-cat-bubble {
+  font-family: 'Fira Code', monospace !important;
+}
+
+h1.dynamic-title {
+  font-weight: 800 !important;
+  font-size: 1.85rem !important;
+  letter-spacing: -0.02em !important;
+  color: var(--heading-color) !important;
+}
+
 /* =========================================================
    노션(Notion) 스타일 우측 플로팅 소제목 목차 (#tracer-notion-toc)
    ========================================================= */
@@ -905,7 +820,7 @@ html[data-mode='dark'] .tracer-empty-box {
   top: 102px !important;
   right: 22px !important;
   width: 220px !important;
-  max-height: calc(100vh - 310px) !important;
+  max-height: calc(100vh - 295px) !important;
   overflow-y: auto !important;
   padding: 0.9rem 0.95rem !important;
   border-radius: 14px !important;
