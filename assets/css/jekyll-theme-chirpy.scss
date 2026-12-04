@@ -924,18 +924,29 @@ html[data-mode='dark'] .tnt-link.active {
 /* =========================================================
    검색 결과 & 태그 상세 페이지 UI 개선
    ========================================================= */
-
-/* 1. 검색 결과 카드형 개선 */
+#search-result-wrapper,
 #search-results {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-top: 1.25rem;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
 }
 
-.search-result-item,
-#search-results > article,
-#search-results > div.post-preview {
+#search-results {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem !important;
+  margin-top: 1.25rem !important;
+}
+
+#search-results > *,
+.search-result-item {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
   padding: 1.15rem 1.35rem !important;
   border-radius: 14px !important;
   border: 2px solid #0f172a !important;
@@ -944,24 +955,21 @@ html[data-mode='dark'] .tnt-link.active {
   transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
-html[data-mode='dark'] .search-result-item,
-html[data-mode='dark'] #search-results > article,
-html[data-mode='dark'] #search-results > div.post-preview {
+html[data-mode='dark'] #search-results > *,
+html[data-mode='dark'] .search-result-item {
   border-color: #38bdf8 !important;
   background: #111827 !important;
   box-shadow: 4px 4px 0px #1d4ed8 !important;
 }
 
-.search-result-item:hover,
-#search-results > article:hover,
-#search-results > div.post-preview:hover {
+#search-results > *:hover,
+.search-result-item:hover {
   transform: translate(-2px, -3px) !important;
   box-shadow: 7px 7px 0px #0047ab !important;
 }
 
-html[data-mode='dark'] .search-result-item:hover,
-html[data-mode='dark'] #search-results > article:hover,
-html[data-mode='dark'] #search-results > div.post-preview:hover {
+html[data-mode='dark'] #search-results > *:hover,
+html[data-mode='dark'] .search-result-item:hover {
   box-shadow: 7px 7px 0px #38bdf8 !important;
 }
 
@@ -984,7 +992,7 @@ html[data-mode='dark'] #search-results > div.post-preview:hover {
   margin-bottom: 0 !important;
 }
 
-/* 2. 태그 상세 페이지(#page-tag) 게시물 목록 카드화 */
+/* 태그 상세 페이지(#page-tag) 게시물 목록 카드화 */
 #page-tag ul {
   list-style: none !important;
   padding-left: 0 !important;
@@ -1063,66 +1071,13 @@ html[data-mode='dark'] #page-tag ul li time {
 }
 
 /* =========================================================
-   검색 결과 폭/잘림 수정 & 아카이브 페이지 꾸미기
-   ========================================================= */
-
-/* 1. 검색 결과 컨테이너 & 카드 잘림 방지 */
-#search-result-wrapper,
-#search-results {
-  width: 100% !important;
-  max-width: 100% !important;
-  overflow: visible !important;
-  box-sizing: border-box !important;
-}
-
-#search-results {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 1rem !important;
-  margin-top: 1.25rem !important;
-}
-
-#search-results > *,
-.search-result-item {
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  box-sizing: border-box !important;
-  overflow-wrap: break-word !important;
-  word-break: break-word !important;
-  padding: 1.15rem 1.35rem !important;
-  border-radius: 14px !important;
-  border: 2px solid #0f172a !important;
-  background: #ffffff !important;
-  box-shadow: 4px 4px 0px #0047ab !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
-}
-
-html[data-mode='dark'] #search-results > *,
-html[data-mode='dark'] .search-result-item {
-  border-color: #38bdf8 !important;
-  background: #111827 !important;
-  box-shadow: 4px 4px 0px #1d4ed8 !important;
-}
-
-#search-results > *:hover,
-.search-result-item:hover {
-  transform: translate(-2px, -3px) !important;
-  box-shadow: 7px 7px 0px #0047ab !important;
-}
-
-html[data-mode='dark'] #search-results > *:hover,
-html[data-mode='dark'] .search-result-item:hover {
-  box-shadow: 7px 7px 0px #38bdf8 !important;
-}
-
-/* =========================================================
-   아카이브(#archives) 날짜·제목 짤림 해결 및 카드 스타일
+   아카이브(#archives) 날짜·제목 잘림 해결 및 카드 스타일
    ========================================================= */
 #archives {
   margin-top: 1.5rem !important;
-  padding-left: 1.75rem !important;
+  padding-left: 2rem !important;
   max-width: 100% !important;
+  overflow: visible !important;
   box-sizing: border-box !important;
 }
 
@@ -1133,15 +1088,18 @@ html[data-mode='dark'] .search-result-item:hover {
   font-family: 'Fira Code', monospace !important;
   font-size: 1.05rem !important;
   font-weight: 800 !important;
+  line-height: 1.3 !important;
   color: #ffffff !important;
   background: #0047ab !important;
   border: 2px solid #0f172a !important;
   box-shadow: 3px 3px 0px #0f172a !important;
-  padding: 4px 14px !important;
+  padding: 5px 15px !important;
   border-radius: 999px !important;
   margin-top: 1.25rem !important;
   margin-bottom: 1rem !important;
-  margin-left: -1.75rem !important;
+  margin-left: -2rem !important;
+  min-width: fit-content !important;
+  white-space: nowrap !important;
 }
 
 html[data-mode='dark'] #archives .year {
@@ -1153,13 +1111,14 @@ html[data-mode='dark'] #archives .year {
 
 #archives ul {
   list-style: none !important;
-  padding-left: 1.35rem !important;
+  padding-left: 1.5rem !important;
   margin-left: 0 !important;
   border-left: 2px solid rgba(0, 71, 171, 0.32) !important;
   display: flex !important;
   flex-direction: column !important;
   gap: 0.9rem !important;
   max-width: 100% !important;
+  overflow: visible !important;
   box-sizing: border-box !important;
 }
 
@@ -1172,14 +1131,15 @@ html[data-mode='dark'] #archives ul {
   display: flex !important;
   align-items: center !important;
   flex-wrap: wrap !important;
-  gap: 0.5rem 0.75rem !important;
-  padding: 0.95rem 1.2rem !important;
+  gap: 0.45rem 0.65rem !important;
+  padding: 1rem 1.25rem !important;
   border-radius: 14px !important;
   border: 2px solid #0f172a !important;
   background: #ffffff !important;
   box-shadow: 4px 4px 0px #0047ab !important;
   max-width: 100% !important;
   min-width: 0 !important;
+  overflow: visible !important;
   box-sizing: border-box !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
@@ -1193,7 +1153,7 @@ html[data-mode='dark'] #archives ul li {
 #archives ul li::before {
   content: '🐾' !important;
   position: absolute !important;
-  left: -2.05rem !important;
+  left: -2.25rem !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
   font-size: 0.85rem !important;
@@ -1212,17 +1172,23 @@ html[data-mode='dark'] #archives ul li:hover {
   box-shadow: 7px 7px 0px #38bdf8 !important;
 }
 
-/* 날짜(일 / 월) 개별 span에 각자 배지 주지 않고 깔끔하게 이어 붙이기 */
+/* 날짜(일 / 월) 개별 span에 배경/패딩을 주되 잘리지 않도록 고정 */
 #archives ul li span.date {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   font-family: 'Fira Code', monospace !important;
   font-size: 0.8rem !important;
   font-weight: 700 !important;
+  line-height: 1.25 !important;
   color: #0047ab !important;
   background: rgba(0, 71, 171, 0.1) !important;
-  padding: 3px 6px !important;
+  padding: 4px 8px !important;
   border-radius: 6px !important;
   white-space: nowrap !important;
   flex-shrink: 0 !important;
+  min-width: fit-content !important;
+  overflow: visible !important;
 }
 
 html[data-mode='dark'] #archives ul li span.date {
@@ -1249,10 +1215,10 @@ html[data-mode='dark'] #archives ul li span.date {
 
 @media (max-width: 640px) {
   #archives {
-    padding-left: 1.35rem !important;
+    padding-left: 1.5rem !important;
   }
   #archives .year {
-    margin-left: -1.35rem !important;
+    margin-left: -1.5rem !important;
   }
   #archives ul li {
     align-items: flex-start !important;
