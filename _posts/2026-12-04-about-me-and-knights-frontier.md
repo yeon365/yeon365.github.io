@@ -1,5 +1,5 @@
 ---
-title: "[블로그/기술문서/리서치] '나'에 대해 기록하기 — 가치관과 나이츠프론티어 3기 다짐"
+title: "'나'에 대해 기록하기 — 가치관과 나이츠프론티어 3기 다짐"
 date: 2026-12-04 19:40:00 +0900
 categories: [블로그/기술문서]
 tags: [reflection, knights-frontier, security, ctf, growth]
