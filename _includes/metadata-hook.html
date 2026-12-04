@@ -11,7 +11,6 @@
 </script>
 
 <style>
-  /* Chirpy 기본 최상단(↑) 버튼 위치 이동 (우측 캣타워와 겹침 방지) */
   #back-to-top {
     right: auto !important;
     left: 20px !important;
@@ -19,7 +18,6 @@
     z-index: 99990 !important;
   }
 
-  /* 돌아다니는 검은 고양이 본체 */
   #black-cat-pet {
     position: fixed;
     bottom: 14px;
@@ -30,7 +28,6 @@
     filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
   }
 
-  /* 문서 읽을 때: 오른쪽 아래 캣타워 + 캣휠 세트 고정 */
   #black-cat-pet.wheel-mode {
     left: auto !important;
     right: 22px !important;
@@ -74,7 +71,6 @@
     transform: translateY(-4px);
   }
 
-  /* 캣타워 + 캣휠 통합 그래픽 (문서 페이지에서만 표시) */
   #cat-playground {
     display: none;
     position: relative;
@@ -86,7 +82,6 @@
     display: block;
   }
 
-  /* 캣타워 기둥 및 발판 */
   #cat-tower-base {
     position: absolute;
     bottom: 0;
@@ -104,18 +99,11 @@
     right: 18px;
     width: 14px;
     height: 118px;
-    background: repeating-linear-gradient(
-      0deg,
-      #b45309 0px,
-      #b45309 4px,
-      #d97706 4px,
-      #d97706 8px
-    );
+    background: repeating-linear-gradient(0deg, #b45309 0px, #b45309 4px, #d97706 4px, #d97706 8px);
     border: 1.5px solid #0f172a;
     border-radius: 4px;
   }
 
-  /* 캣타워 꼭대기 해먹/침대 */
   #cat-tower-top {
     position: absolute;
     bottom: 126px;
@@ -128,7 +116,6 @@
     box-shadow: 0 3px 8px rgba(0, 71, 171, 0.45);
   }
 
-  /* 캣타워 중간 발판 */
   #cat-tower-step {
     position: absolute;
     bottom: 72px;
@@ -140,7 +127,6 @@
     border-radius: 5px;
   }
 
-  /* 캣휠 그래픽 */
   #cat-wheel-frame {
     position: absolute;
     bottom: 8px;
@@ -171,7 +157,6 @@
     background: repeating-conic-gradient(from 0deg, transparent 0deg 26deg, rgba(56, 189, 248, 0.45) 26deg 30deg);
   }
 
-  /* 고양이 위치: 캣휠 안 vs 캣타워 꼭대기 휴식 */
   #black-cat-pet.wheel-mode #cat-svg {
     position: absolute;
     bottom: 16px;
@@ -189,7 +174,6 @@
     height: 46px;
   }
 
-  /* 왼쪽 아래 미니 고양이 토글 리모컨 */
   #cat-dock-wrapper {
     position: fixed;
     bottom: 20px;
@@ -444,9 +428,7 @@
       tocAside.setAttribute("aria-label", "문서 목차");
 
       const listHtml = headings.map((h, idx) => {
-        if (!h.id) {
-          h.id = "section-" + idx;
-        }
+        if (!h.id) h.id = "section-" + idx;
         const level = h.tagName.toLowerCase();
         const text = h.textContent.trim();
         return `<a class="tnt-link tnt-${level}" href="#${h.id}" data-target="${h.id}">${text}</a>`;
@@ -504,20 +486,8 @@
       const isPostPage = window.location.pathname.includes("/posts/") || !!document.querySelector(".post-content");
 
       const shortMessages = isPostPage
-        ? [
-            "meow... 🔍",
-            "캣휠 굴리는 중! 🎡",
-            "캣타워 해먹 푹신하다옹 💤",
-            "trace & verify! 🐾",
-            "야옹 🐈‍⬛"
-          ]
-        : [
-            "meow... 🔍",
-            "0x00... purr",
-            "trace & verify!",
-            "야옹 🐈‍⬛",
-            "보안 로그 감시 중..."
-          ];
+        ? ["meow... 🔍", "캣휠 굴리는 중! 🎡", "캣타워 해먹 푹신하다옹 💤", "trace & verify! 🐾", "야옹 🐈‍⬛"]
+        : ["meow... 🔍", "0x00... purr", "trace & verify!", "야옹 🐈‍⬛", "보안 로그 감시 중..."];
 
       const prop = document.createElement("div");
       prop.id = "cat-prop";
@@ -609,7 +579,6 @@
         say(msg, 2400);
       });
 
-      // [모드 A] 문서 페이지: 캣휠 + 캣타워 놀이터
       if (isPostPage) {
         let wheelAngle = 0;
         let wheelSpeed = 1.4;
@@ -639,9 +608,7 @@
         setInterval(() => {
           if (!onTower) {
             wheelAngle = (wheelAngle + wheelSpeed) % 360;
-            if (wheelSpokes) {
-              wheelSpokes.style.transform = `rotate(${-wheelAngle}deg)`;
-            }
+            if (wheelSpokes) wheelSpokes.style.transform = `rotate(${-wheelAngle}deg)`;
             const legDuration = Math.max(0.11, 0.45 - wheelSpeed * 0.022).toFixed(2) + "s";
             wrapper.style.setProperty("--walk-speed", legDuration);
             wheelSpeed = Math.max(1.4, wheelSpeed * 0.94);
@@ -654,7 +621,6 @@
         return;
       }
 
-      // [모드 B] 일반 페이지: 바닥 산책
       const savedPosX = parseFloat(sessionStorage.getItem("cat_pos_x"));
       const savedDir = parseInt(sessionStorage.getItem("cat_dir"), 10);
       const initMaxX = Math.max(260, window.innerWidth - 105);
@@ -728,16 +694,14 @@
             setTimeout(() => {
               mode = "walk";
               wrapper.classList.add("walking");
-            }, 2200);
+            }, 2500);
           } else {
             direction = diff > 0 ? 1 : -1;
             posX += direction * 2.8;
           }
         } else if (mode === "chase") {
           const dist = mouseX - posX;
-          if (Math.abs(dist) < 170) {
-            mouseDir = dist >= 0 ? 1 : -1;
-          }
+          if (Math.abs(dist) < 170) mouseDir = dist >= 0 ? 1 : -1;
           if (mouseX >= maxX - 10) mouseDir = -1;
           if (mouseX <= minX + 10) mouseDir = 1;
 
